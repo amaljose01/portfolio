@@ -391,10 +391,38 @@
       margin-bottom: 0.2rem;
     }
 
+    .timeline-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-logo-row .timeline-role {
+      margin-bottom: 0;
+    }
+
+    .timeline-logo {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
     .timeline-company {
       color: var(--muted);
       font-size: 14px;
       margin-bottom: 0.75rem;
+    }
+
+    .timeline-company.has-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
     }
 
     .timeline-desc {
@@ -772,7 +800,10 @@
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-date">Feb 2018 — Present · 8 yrs 6 mos</div>
-        <div class="timeline-role">SAP Labs India</div>
+        <div class="timeline-logo-row">
+          <img class="timeline-logo" src="https://cdn.simpleicons.org/sap" alt="SAP logo" loading="lazy" />
+          <div class="timeline-role">SAP Labs India</div>
+        </div>
         <div class="timeline-company">SAP Labs India · Full-time · 8 yrs 6 mos · Bengaluru, Karnataka, India · Hybrid</div>
         <div class="timeline-subroles">
           <div class="timeline-subrole">
@@ -794,7 +825,10 @@
       <div class="timeline-item">
         <div class="timeline-date">Apr 2016 — Feb 2018 · 1 yr 11 mos</div>
         <div class="timeline-role">System Engineer 2</div>
-        <div class="timeline-company">Accenture · Full-time · Bengaluru, Karnataka, India</div>
+        <div class="timeline-company has-logo">
+          <img class="timeline-logo" src="https://cdn.simpleicons.org/accenture" alt="Accenture logo" loading="lazy" />
+          <span>Accenture · Full-time · Bengaluru, Karnataka, India</span>
+        </div>
         <div class="timeline-desc">
           SAP HCM Cloud
         </div>
@@ -802,7 +836,10 @@
       <div class="timeline-item">
         <div class="timeline-date">Jun 2014 — Apr 2016 · 1 yr 11 mos</div>
         <div class="timeline-role">System Engineer</div>
-        <div class="timeline-company">Wipro Infotech · Full-time</div>
+        <div class="timeline-company has-logo">
+          <img class="timeline-logo" src="https://cdn.simpleicons.org/wipro" alt="Wipro logo" loading="lazy" />
+          <span>Wipro Infotech · Full-time</span>
+        </div>
         <div class="timeline-desc">
           Bengaluru, Karnataka, India
         </div>
