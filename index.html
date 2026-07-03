@@ -403,6 +403,30 @@
       line-height: 1.75;
     }
 
+    .timeline-subroles {
+      margin-top: 1rem;
+      margin-left: 0.2rem;
+      padding-left: 1rem;
+      border-left: 1px dashed var(--border);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-subrole .timeline-date {
+      margin-bottom: 0.2rem;
+      font-size: 11px;
+    }
+
+    .timeline-subrole .timeline-role {
+      font-size: 1rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .timeline-subrole .timeline-company {
+      margin-bottom: 0.45rem;
+      font-size: 13px;
+    }
+
     /* BLOG */
     #blog .blog-grid {
       display: grid;
@@ -470,6 +494,13 @@
     #contact p {
       color: var(--muted);
       margin-bottom: 2rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .social-links {
@@ -544,13 +575,13 @@
   <!-- HERO -->
   <section id="home">
     <div class="hero-text">
-      <p class="hero-eyebrow">// Cloud Operations · Automation · Program Management</p>
+      <p class="hero-eyebrow">// DevOps · Cloud Operations · Platform Engineering</p>
       <h1 class="hero-name">Amal<br /><span>Jose</span></h1>
       <p class="hero-role">
-        <strong>SAP Labs India</strong> &nbsp;·&nbsp; 11+ Years in Cloud, Operations & Automation
+        <strong>Senior DevOps Engineer · SAP Labs India</strong> &nbsp;·&nbsp; 12+ Years in Cloud Operations
       </p>
       <p class="hero-desc">
-        I build the systems, pipelines, and programmes that keep cloud platforms running at scale. From automating complex operational workflows to leading cross-functional delivery — I work at the intersection of engineering, operations, and programme management.
+        I build and run resilient cloud platforms with a DevOps-first approach. From SAP BTP Integration Suite operations to CI/CD, observability, and large-scale automation, I focus on reliability, speed, and clean execution across engineering and operations.
       </p>
       <div class="hero-ctas">
         <a href="#blog" class="btn-primary">Read my blog →</a>
@@ -602,30 +633,30 @@
   <!-- ABOUT -->
   <section id="about">
     <p class="section-label">// about me</p>
-    <h2 class="section-title">The engineer behind<br />the pipeline</h2>
+    <h2 class="section-title">The operator behind<br />the platform</h2>
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm a <strong>Cloud Operations & Automation Engineer</strong> with 11+ years of experience across cloud platforms, large-scale SaaS operations, and technical programme delivery. Currently at SAP Labs India, I work across the full breadth of cloud operations — from infrastructure automation and CI/CD to release governance and stakeholder management.
+          I'm a <strong>Senior DevOps Engineer</strong> with 12+ years of experience across SAP cloud platforms, enterprise operations, and automation engineering. At SAP Labs India, I currently support the <strong>SAP Business Technology Platform Integration Suite</strong>, delivering stable, secure, and scalable platform operations.
         </p>
         <p>
-          My background spans multiple dimensions: <strong>hands-on engineering</strong> (Python, Bash, IaC, GitOps), <strong>cloud operations</strong> (multi-cloud platform management, tenant lifecycle, capacity planning), and <strong>programme management</strong> (cross-team delivery, Agile execution, KPI tracking, executive communication).
+          My background includes two focused tracks at SAP: <strong>DevOps engineering for SAP BTP Integration Suite</strong> and <strong>cloud operations for SAP SuccessFactors (HCM)</strong>. Before SAP, I worked on SAP HCM Cloud operations at Accenture and started my journey in infrastructure operations at Wipro Infotech.
         </p>
         <p>
-          I believe the best platform engineers can do two things equally well: write the automation that eliminates toil, and communicate its value clearly to the business. I try to do both.
+          I specialize in <strong>automation, CI/CD, observability, and operational excellence</strong> using tools like Python, Bash, Terraform, Kubernetes, ArgoCD, Splunk, and Dynatrace. My goal is simple: remove toil, improve service reliability, and help teams ship with confidence.
         </p>
         <p>
-          Based in <strong>Bangalore, India</strong>. Open to conversations about cloud operations, automation strategy, and technical programme delivery at scale.
+          Based in <strong>Bengaluru, India</strong>. Open to conversations on DevOps strategy, SAP cloud operations, and platform reliability at scale.
         </p>
       </div>
       <div class="about-stats">
         <div class="stat-card">
-          <div class="stat-number">11+</div>
-          <div class="stat-label">Years across Cloud Ops, Automation & Delivery</div>
+          <div class="stat-number">12+</div>
+          <div class="stat-label">Years across DevOps, Cloud Ops & Automation</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number">4</div>
-          <div class="stat-label">Companies · SAP, Accenture, Wipro & more</div>
+          <div class="stat-number">3</div>
+          <div class="stat-label">Companies · SAP Labs India, Accenture, Wipro</div>
         </div>
         <div class="stat-card">
           <div class="stat-number">∞</div>
@@ -740,35 +771,40 @@
     <h2 class="section-title">Where I've delivered</h2>
     <div class="timeline">
       <div class="timeline-item">
-        <div class="timeline-date">Apr 2023 — Present</div>
-        <div class="timeline-role">Senior Cloud Operations & Automation Engineer</div>
-        <div class="timeline-company">SAP Labs India · Bangalore</div>
-        <div class="timeline-desc">
-          Leading cloud operations and automation engineering for large-scale SaaS platform delivery. Designed end-to-end automation pipelines, GitOps infrastructure with ArgoCD, and certificate lifecycle automation. Built observability stacks across Dynatrace, Prometheus, Grafana, and Splunk. Drove programme delivery using Agile/Scrum — owning planning, execution tracking, dependency management, and stakeholder communication across cross-functional teams.
+        <div class="timeline-date">Feb 2018 — Present · 8 yrs 6 mos</div>
+        <div class="timeline-role">SAP Labs India</div>
+        <div class="timeline-company">SAP Labs India · Full-time · 8 yrs 6 mos · Bengaluru, Karnataka, India · Hybrid</div>
+        <div class="timeline-subroles">
+          <div class="timeline-subrole">
+            <div class="timeline-date">Apr 2023 — Present · 3 yrs 4 mos</div>
+            <div class="timeline-role">Senior DevOps Engineer - SAP Business Technology Platform - Integration Suite</div>
+            <div class="timeline-desc">
+              SAP BTP Cloud Platform Integration Suite
+            </div>
+          </div>
+          <div class="timeline-subrole">
+            <div class="timeline-date">Feb 2018 — Mar 2023 · 5 yrs 2 mos</div>
+            <div class="timeline-role">DevOps Engineer - SAP SuccessFactors</div>
+            <div class="timeline-desc">
+              SAP SuccessFactors (HCM) Cloud Operations
+            </div>
+          </div>
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-date">Feb 2018 — Mar 2023</div>
-        <div class="timeline-role">Cloud Operations Engineer & Technical Programme Lead</div>
-        <div class="timeline-company">SAP Labs India · Bangalore</div>
+        <div class="timeline-date">Apr 2016 — Feb 2018 · 1 yr 11 mos</div>
+        <div class="timeline-role">System Engineer 2</div>
+        <div class="timeline-company">Accenture · Full-time · Bengaluru, Karnataka, India</div>
         <div class="timeline-desc">
-          Owned tenant lifecycle management, provisioning, order management, and operational workflows at scale. Built centralised logging infrastructure (Splunk multi-DC) and developed automation frameworks in Python and Bash that significantly reduced manual operational effort. Contributed to ITIL-driven delivery — supporting release planning, go-live readiness, compliance governance, and cross-team coordination.
+          SAP HCM Cloud
         </div>
       </div>
       <div class="timeline-item">
-        <div class="timeline-date">Apr 2016 — Feb 2018</div>
-        <div class="timeline-role">Cloud Operations Engineer</div>
-        <div class="timeline-company">Accenture · Bangalore</div>
+        <div class="timeline-date">Jun 2014 — Apr 2016 · 1 yr 11 mos</div>
+        <div class="timeline-role">System Engineer</div>
+        <div class="timeline-company">Wipro Infotech · Full-time</div>
         <div class="timeline-desc">
-          Handled customer provisioning, order management, partner onboarding, and tenant operations across enterprise cloud environments. Implemented monitoring and alerting for platform reliability. Contributed to operational readiness, platform enablement, and cross-team delivery coordination.
-        </div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Jun 2014 — Apr 2016</div>
-        <div class="timeline-role">Systems & Infrastructure Engineer</div>
-        <div class="timeline-company">Wipro Infotech · Bangalore</div>
-        <div class="timeline-desc">
-          Managed Windows and Linux server fleets, administration, patching, and SLA compliance. Supported DR, backups, storage, and data centre operations. Contributed to automation and process improvement initiatives.
+          Bengaluru, Karnataka, India
         </div>
       </div>
     </div>
@@ -853,12 +889,9 @@
       <p class="section-label">// contact</p>
       <h2 class="section-title">Let's build something reliable</h2>
       <p>Whether it's a collaboration, a speaking invite, or a conversation about cloud operations and automation strategy — my inbox is open.</p>
-      <a href="mailto:amaljom@gmail.com" class="btn-primary">Send an email →</a>
-      <div class="social-links">
-        <a href="https://linkedin.com/in/amal-jose-7a597599" class="social-link" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/amaljose" class="social-link" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://twitter.com/amaljose" class="social-link" target="_blank" rel="noopener">Twitter / X</a>
-        <a href="https://medium.com/@amaljose" class="social-link" target="_blank" rel="noopener">Medium</a>
+      <div class="contact-actions">
+        <a href="mailto:amaljom@gmail.com" class="btn-primary">Send an email →</a>
+        <a href="https://linkedin.com/in/amal-jose-7a597599" class="btn-outline" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </div>
   </section>
