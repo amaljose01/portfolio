@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitOps at Scale: Structuring Argo CD for SAP BTP Kubernetes Workloads — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/argocdops/1200/440" alt="GitOps at Scale with Argo CD" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">DevOps</span>
+    <h1 class="article-title">GitOps at Scale: Structuring Argo CD for SAP BTP Kubernetes Workloads</h1>
+    <div class="article-meta">
+      <span>Jun 2025</span>
+      <span>10 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>Why Structure Matters</h2>
+      <p>Argo CD is powerful but opinionated about nothing. Without a deliberate structure, you end up with hundreds of Applications defined ad hoc, sync waves that conflict with each other, and a cluster state that nobody fully understands. At small scale this is manageable. At SAP BTP scale — multiple environments, a platform that dozens of services depend on, teams deploying independently — an unstructured Argo CD setup becomes a source of incidents rather than reliability.</p>
+      <p>Structure in GitOps isn't bureaucracy. It's the thing that makes the system legible under pressure. When an incident fires at 3 AM, the engineer on call needs to understand what deployed, when it deployed, and how to roll it back — without having to reverse-engineer someone else's ad hoc Application configuration. The patterns below are what we converged on after running this setup in production on SAP BTP Kubernetes workloads for 18 months.</p>
+
+      <h2>The App-of-Apps Pattern</h2>
+      <p>The foundation is a single root Application that points to a directory of Application manifests in Git. Each service or team has its own Application definition in that directory. The root app syncs first, which creates all child Applications from the manifests it finds. This means changes to the application topology itself — adding or removing a service, onboarding a new team — go through the same Git review process as code changes. No configuration drift, no undocumented applications, no surprises when you audit what's running in the cluster.</p>
+      <p>This pattern also solves the bootstrap problem. A new cluster can be fully configured by pointing Argo CD at the root app Git path. Everything else follows from there — it self-provisions from Git state rather than requiring manual setup of each Application.</p>
+
+      <h2>ApplicationSets for Multi-Environment</h2>
+      <p>ApplicationSets with a Git generator create per-environment Applications from a single template. One template definition produces a dev Application, a staging Application, and a production Application — each pointing to the right values file for its environment. This eliminates the copy-paste drift that accumulates when you manually maintain separate Application definitions per environment. When the template changes, all environments pick up the change on the next sync cycle.</p>
+      <pre><code>apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: platform-services
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/your-org/gitops-config
+        revision: main
+        files:
+          - path: "envs/*/config.yaml"
+  template:
+    spec:
+      project: platform
+      source:
+        repoURL: https://github.com/your-org/helm-charts
+        targetRevision: "{{values.chartVersion}}"
+        helm:
+          valueFiles:
+            - "envs/{{path.basename}}/values.yaml"
+      destination:
+        server: "{{values.clusterURL}}"
+        namespace: "{{values.namespace}}"</code></pre>
+      <p>Each environment directory contains a <code>config.yaml</code> that the generator discovers. The template expands once per file found, substituting the path and values into the resulting Application. Adding a new environment is a single commit that adds a new directory with a config file — no changes to the ApplicationSet itself required.</p>
+
+      <h2>Sync Waves for Dependency Ordering</h2>
+      <p>Some resources must exist before others: namespaces before workloads, ConfigMaps before Deployments that reference them, CRDs before resources that use those CRDs. Argo CD's <code>argocd.argoproj.io/sync-wave</code> annotation controls deployment order within a single sync operation.</p>
+      <p>At SAP, we used waves 0 through 10 with deliberate spacing: infrastructure (namespaces, RBAC, network policies) at wave 0; platform services (ingress controller, cert-manager, external secrets operator) at wave 3; application workloads at wave 7; post-deploy validation jobs at wave 10. The spacing allows room to insert new resources between existing waves without reshuffling everything. Keep the number of waves small — more than five or six waves and debugging sync order becomes genuinely painful. If you find yourself needing 15 waves, the application dependency graph probably needs to be restructured rather than accommodated.</p>
+
+      <h2>Health Checks and Notifications</h2>
+      <p>Custom health checks via Lua scripts handle SAP-specific resource types that Argo CD doesn't understand natively — a resource that sits in a transitional state for two minutes is not degraded, but Argo CD doesn't know that without a custom health definition. Argo Rollouts manages canary deployments on critical services: a 10% traffic split with automated analysis against error rate and latency metrics before rolling forward to 100%.</p>
+      <p>Argo CD notifications are the most underrated feature in the stack. We configured Slack alerts for sync failures, degraded health status, and successful production deployments. The production success notifications are surprisingly valuable — they give the team real-time visibility that a deployment landed cleanly, without needing to check the UI. That visibility builds trust in the automation.</p>
+
+      <h2>What We Got Wrong First</h2>
+      <p>The initial design had too many manual sync policies. Deployments stalled waiting for human approval on every change, which defeated the point of GitOps entirely and produced a queue of pending syncs that the team learned to ignore. We over-used sync waves — 15 waves is too many, debugging sync order across that many steps is a full-time job. We also didn't set revision history limits early, which caused etcd storage growth as Argo CD accumulated an unbounded number of historical Application revisions.</p>
+      <p>The final configuration that stuck: automated sync for dev and staging with no approval gate, automated sync with a 10-minute self-heal window for production, and 5 revision history entries per Application. Five history entries is enough for rollback to any recent version without accumulating storage overhead.</p>
+
+      <h2>The Payoff</h2>
+      <p>With this structure in place, deployments to SAP BTP Kubernetes workloads became low-drama events. An engineer submits a PR, it's reviewed and merged, Argo CD syncs within minutes, and the full deployment history is visible in the UI. Rollbacks are a Git revert — no special tooling, no runbooks, no manual kubectl commands. Drift detection is continuous, and any manual change to the cluster is flagged immediately. The cluster state is always explained by Git. For a team that owns platform infrastructure others depend on, that legibility is the foundation everything else sits on.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;·&nbsp; <a href="./blog.html">← blog</a> &nbsp;·&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
