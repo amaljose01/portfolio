@@ -1,100 +1,854 @@
-# Amal Jose — Skills Inventory
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amal Jose — DevOps · IT Cloud Operations · SRE · SAP Program Management · AI &amp; SAP Joule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-Consolidated skills and technologies appearing across the resumes in this folder, organized by category.
+    :root {
+      --bg: #f0f2f5;
+      --bg-card: #ffffff;
+      --bg-card2: #e8eaed;
+      --accent: #0f766e;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: rgba(0,0,0,0.09);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-## Skills
+    html { scroll-behavior: smooth; }
 
-### SAP Applications and ERP
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
 
-- **SAP SuccessFactors** — application and tenant operations across 9,000+ tenants: provisioning, order management, patching, decommissioning, customer requests and escalations.
-- **SAP BTP and Integration Suite** — customer system operations, cloud integration runtime, Edge Integration Cell, configuration changes, service reliability and customer issue coordination.
-- **SAP S/4HANA ERP integration** — integration work involving S/4HANA ERP systems, interfaces and data flows with technical teams.
-- **SAP HANA migration programs** — project management and Scrum leadership for Oracle-to-SAP HANA migrations.
-- **SAP CRM and SAP Analytics Cloud.**
-- **Microsoft Dynamics** administration/configuration.
-- **SPC modelling** using SAP internal tools.
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(11,15,26,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
 
-### SAP Integration and APIs
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #6ee7e0;
+      letter-spacing: 0.05em;
+    }
 
-- **SAP Integration Suite** — migration, operations, service configuration and integration changes.
-- **Integration flows (iFlows), data routes and integration-flow testing.**
-- **SAP API Management and Google Apigee** — API Management operations in cloud and customer on-premise integration contexts.
-- **Edge Integration Cell** — set up for customers needing on-premise integration processing; separate from cloud integration runtime.
-- **REST APIs and OData** for integrations between SAP BTP services and internal systems.
-- **XSUAA and TRM** configuration migration/changes.
-- **S/4HANA, SAP/non-SAP interfaces and data flows.**
-- **BTP services and administration:** Event Mesh, Advanced Event Mesh, Cloud Connector, Destination Service, Connectivity, Work Zone, Global Accounts, directories, subaccounts, entitlements, IAS/IPS, role collections, trust relationships, OCN, INTAS and PIMAS.
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
 
-### IT Operations and End-User Support
+    .nav-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
 
-- **Application operations** — customer and tenant lifecycle, provisioning, order management, patching, decommissioning, operational issues and escalations.
-- **Helpdesk and user support** — handled day-to-day end-user helpdesk requests at Wipro.
-- **PC deployment** — built/prepared PCs, operating-system imaging and setup at Wipro.
-- **Windows and Linux administration** — server administration, patching and SLA-bound maintenance; supported backups, disaster recovery, storage and capacity operations.
-- **SUSE Linux Enterprise and Amazon Linux AMI.**
-- **Microsoft 365** administration and applications: Excel, PowerPoint, Word, Teams.
-- **Microsoft Hyper-V.**
-- **IT asset lifecycle:** inventory and records, procurement coordination, vendor coordination, lifecycle and refresh.
-- **Production reliability:** 24/7 on-call rotation, outage response, root-cause analysis (RCA), preventive actions and follow-up against SLA agreements.
-- **Team coaching:** Mentoring TCS resources in first- and second-level reliability tasks.
+    .nav-links a:hover { color: #fff; }
 
-### Automation, Scripting and Deployment
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 3rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      gap: 4rem;
+    }
 
-- **Python — proficient** — scripting, automation, provisioning, validation, reporting, database query tooling and internal utilities.
-- **Bash/Shell** — scripts for provisioning, validation and reporting.
-- **SQL** — database queries and validation.
-- **JavaScript and HTML** for dashboards.
-- **Jenkins and Concourse CI** — 50+ pipelines for provisioning, migration, validation and reporting; batch deployment pipeline setup.
-- **Platform engineering:** Standards and reusable infrastructure templates for baseline platform capabilities.
-- **Git and GitHub Actions.**
-- **Terraform and Ansible** for infrastructure provisioning related to SAP API Management.
-- **Kubernetes and Helm** — internal tool deployments, manifests and charts; **Argo CD and GitOps** through SAP BIC.
-- **Docker and Gardener.**
+    .hero-text { flex: 1; }
 
-### Cloud and Platforms
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
 
-- **Cloud Foundry, SAP Neo, SAP Converged Cloud and Monsoon.**
-- **AWS EC2, Azure and GCP.**
-- Private-to-public cloud migrations, including 400+ SuccessFactors customer migrations from Monsoon.
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
 
-### Monitoring, Data and Databases
+    .hero-name span { color: var(--accent); }
 
-- **Splunk** — built Splunk landscapes across 20+ data centres on SUSE, including indexers, forwarders, dashboards and alerts.
-- **Dynatrace, Prometheus, Grafana, Zabbix, ELK Stack and Kibana.**
-- Platform health dashboards for business-level SLAs, system performance and operational health.
-- **PostgreSQL, SAP HANA, MySQL and SQL.**
-- **Power BI and Excel** for data preparation, analysis and reporting.
-- **ServiceNow** for incident, problem and change management.
+    .hero-role {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
 
-### Security, Governance and Certificates
+    .hero-role strong { color: var(--text); font-weight: 600; }
 
-- **HashiCorp Vault** for credential/secrets handling.
-- **Certificate lifecycle automation:** DigiCert, SPC and SAP Keystore Manager.
-- **SOC audit support**, **GDPR data retention/deletion**, and **customer contract-to-entitlement validation** across tenant operations.
-- Automated compliance checks and data-boundary verification in deployment pipelines.
-- **SAP BIC, XSUAA and TRM** — BTP platform/configuration context.
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 0.8rem;
+      line-height: 1.8;
+    }
 
-### Project, Customer and Team Delivery
+    .hero-note {
+      font-size: 0.875rem;
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+      line-height: 1.7;
+      opacity: 0.8;
+    }
 
-- Direct work with customers on migration planning, customer requests, operational issues and cutover; collaboration with Account Executives and Customer Engagement Executives.
-- Project scoping, estimates, planning, delivery tracking and cross-team coordination.
-- Project manager and Scrum lead for Oracle-to-SAP HANA migration programs.
-- Executive reporting: weekly live-site reports to Senior Vice Presidents and Chief Product Owners.
-- **Outsourced team leadership:** 18-member TCS delivery team and 8-member Accenture SuccessFactors team.
-- Outsourced vendor coordination and IT asset procurement/vendor coordination.
-- Program governance, progress tracking, risk/dependency management, resource planning, change/release management, process improvement, KPI reporting, cost and capacity planning.
-- Platform cost management through cloud resource optimization and quota-threshold alerting.
-- Jira, Confluence and Trello for project tracking, collaboration and documentation.
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
 
-### AI and Digitalisation
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
 
-- **Runbook chat API** — Python, SAP Document Grounding and vector search across ~300 internal runbooks; used by 20 engineers.
-- **Migration status assistant** — Python and LangChain generate daily leadership updates from migration logs; saves 3–5 hours per week.
-- **Quota alerting MCP server** — FastMCP / Model Context Protocol exposes live quota and capacity data; alerts helped prevent 10+ outages.
-- LLM application development, prompt engineering, RAG, agentic workflows, vector search, LangChain, SAP Document Grounding, SAP AI Core, FastMCP/Model Context Protocol, SAP Joule, Joule Desktop, Joule Studio, Claude, GPT and Microsoft Copilot.
-- Document-grounded support, log summarisation, incident grouping, failure-pattern analysis, investigation-question generation and workflow automation.
+    .btn-primary:hover { opacity: 0.85; }
 
-### Languages
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
 
-- English: fluent / excellent professional proficiency.
-- German: A2; actively improving.
+    .btn-outline:hover { border-color: var(--accent); background: rgba(15,118,110,0.06); }
+
+    .hero-image {
+      flex-shrink: 0;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 40px rgba(15,118,110,0.15);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* TICKER */
+    .stack-ticker {
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+
+    .ticker-inner {
+      display: flex;
+      gap: 3rem;
+      animation: ticker 32s linear infinite;
+      width: max-content;
+    }
+
+    .ticker-item {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ticker-dot { color: var(--accent); font-size: 16px; line-height: 1; }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    section { padding: 5rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 3rem;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 0.3rem; }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.4rem;
+    }
+
+    .skill-cat-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    .skill-tag {
+      background: rgba(15,118,110,0.07);
+      color: var(--accent);
+      border: 1px solid rgba(15,118,110,0.22);
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    /* EXPERIENCE */
+    .timeline { position: relative; padding-left: 2rem; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 8px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(15,118,110,0.3);
+    }
+
+    .timeline-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-company-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-logo {
+      width: 28px; height: 28px;
+      object-fit: contain;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .timeline-company-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .timeline-company-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-subroles {
+      margin-left: 0.2rem;
+      padding-left: 1rem;
+      border-left: 1px dashed var(--border);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .subrole-role {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .subrole-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-bullets {
+      list-style: disc;
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .timeline-bullets li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-simple-role {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* WORK */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .work-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .work-card:hover {
+      border-color: rgba(15,118,110,0.35);
+      transform: translateY(-3px);
+    }
+
+    .work-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .work-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 0.65rem;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+
+    .contact-inner { max-width: 540px; margin: 0 auto; }
+
+    #contact p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      #home { flex-direction: column-reverse; padding: 6rem 1.5rem 3rem; gap: 2rem; align-items: flex-start; }
+      .hero-image { width: 140px; height: 140px; }
+      section { padding: 3.5rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-text">
+      <p class="hero-eyebrow">// DevOps · IT Cloud Operations · SRE · AI &amp; Automation · SAP Program &amp; Project Management</p>
+      <h1 class="hero-name">Amal<br /><span>Jose</span></h1>
+      <p class="hero-role">
+        <strong>Senior DevOps · IT Cloud Operations · SRE · AI &amp; Automation · SAP Program Management</strong> &nbsp;·&nbsp; 10+ Years at SAP
+      </p>
+      <p class="hero-desc">
+        10+ years keeping SAP enterprise cloud platforms reliable, scalable, and ready for production.
+      </p>
+      <p class="hero-note">
+        I moved to Munich to be with my wife — fully authorized to work in Germany, and looking for the right place to bring my experience and continue my career here.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View experience →</a>
+        <a href="#contact" class="btn-outline">Get in touch</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="./photo.png" alt="Amal Jose" />
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="stack-ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP BTP Integration Suite</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Kubernetes &amp; Helm</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Argo CD &amp; GitOps</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Terraform &amp; Ansible</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Jenkins &amp; Concourse CI</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Splunk (20+ DCs)</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Dynatrace &amp; Prometheus</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> HashiCorp Vault</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Python &amp; Bash</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP API Management</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Cloud Foundry &amp; SAP Neo</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> AWS · Azure · GCP</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> LangChain &amp; FastMCP</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP SuccessFactors</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP BTP Integration Suite</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Kubernetes &amp; Helm</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Argo CD &amp; GitOps</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Terraform &amp; Ansible</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Jenkins &amp; Concourse CI</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Splunk (20+ DCs)</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Dynatrace &amp; Prometheus</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> HashiCorp Vault</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Python &amp; Bash</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP API Management</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> Cloud Foundry &amp; SAP Neo</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> AWS · Azure · GCP</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> LangChain &amp; FastMCP</span>
+      <span class="ticker-item"><span class="ticker-dot">·</span> SAP SuccessFactors</span>
+    </div>
+  </div>
+
+  <hr class="section-divider" />
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">// about me</p>
+    <h2 class="section-title">The operator behind<br />the platform</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a <strong>Senior DevOps, IT Cloud Operations, SRE, and SAP Program &amp; Project Management professional</strong> with 10+ years delivering large-scale SAP platform programs, enterprise cloud operations, and customer migrations. At SAP Labs India, I led the end-to-end delivery of the <strong>SAP Integration Suite migration program</strong> — taking 500+ enterprise customers through planning, cutover, and go-live while keeping global platform reliability on track throughout.
+        </p>
+        <p>
+          My work spans two major tracks at SAP: <strong>program and delivery leadership on SAP BTP Integration Suite</strong> — owning cross-team coordination, stakeholder reporting, risk management, and customer-facing delivery — and <strong>cloud operations and project management for SAP SuccessFactors</strong>, where I served as Scrum lead and project manager for large-scale Oracle-to-SAP HANA migration programs across a 9,000+ tenant landscape.
+        </p>
+        <p>
+          Beyond delivery, I've <strong>led outsourced teams of 18+</strong>, reported live-site status weekly to SVPs and Chief Product Owners, and built internal AI tools that cut manual effort by hours each week. I bring both the technical depth to understand what needs to happen and the operational discipline to make sure it does.
+        </p>
+        <p>
+          Recently relocated to <strong>Munich, Germany</strong> to be with my wife. Fully authorized to work in Germany and actively looking for the right role.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">10+</div>
+          <div class="stat-label">Years delivering SAP enterprise cloud programs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">SAP customer migrations planned and delivered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">9,000+</div>
+          <div class="stat-label">SAP tenants managed at peak across SuccessFactors landscapes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">~30%</div>
+          <div class="stat-label">Reduction in after-hours incident escalations through AI-driven runbook automation and proactive quota alerting</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Automation pipelines built across provisioning, migration, validation and reporting</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">18+</div>
+          <div class="stat-label">Outsourced team members led across TCS and Accenture delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">// skills &amp; stack</p>
+    <h2 class="section-title">Across engineering,<br />operations &amp; delivery</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">Cloud Ops &amp; SRE</div>
+        <div class="skill-tags">
+          <span class="skill-tag">24/7 On-Call</span>
+          <span class="skill-tag">Incident Response</span>
+          <span class="skill-tag">Splunk (20+ DCs)</span>
+          <span class="skill-tag">Dynatrace</span>
+          <span class="skill-tag">Prometheus</span>
+          <span class="skill-tag">Grafana</span>
+          <span class="skill-tag">Zabbix</span>
+          <span class="skill-tag">ELK Stack</span>
+          <span class="skill-tag">ServiceNow</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Automation &amp; AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Jenkins</span>
+          <span class="skill-tag">Concourse CI</span>
+          <span class="skill-tag">GitHub Actions</span>
+          <span class="skill-tag">Ansible</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Terraform</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">FastMCP</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">LangChain</span>
+          <span class="skill-tag">SAP AI Core</span>
+          <span class="skill-tag">SAP Joule</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">SAP, API &amp; Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">SAP BTP Integration Suite</span>
+          <span class="skill-tag">iFlows</span>
+          <span class="skill-tag">Edge Integration Cell</span>
+          <span class="skill-tag">SAP API Management</span>
+          <span class="skill-tag">Google Apigee</span>
+          <span class="skill-tag">OData / REST</span>
+          <span class="skill-tag">XSUAA &amp; TRM</span>
+          <span class="skill-tag">IAS / IPS</span>
+          <span class="skill-tag">BTP Services</span>
+          <span class="skill-tag">SAP SuccessFactors</span>
+          <span class="skill-tag">S/4HANA</span>
+          <span class="skill-tag">SAP Analytics Cloud</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">SAP HANA</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Cloud Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cloud Foundry</span>
+          <span class="skill-tag">SAP Neo</span>
+          <span class="skill-tag">SAP Converged Cloud</span>
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Helm</span>
+          <span class="skill-tag">Argo CD</span>
+          <span class="skill-tag">SAP Gardener</span>
+          <span class="skill-tag">AWS EC2</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">GCP</span>
+          <span class="skill-tag">SUSE Linux</span>
+          <span class="skill-tag">Hyper-V</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Security &amp; Compliance</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HashiCorp Vault</span>
+          <span class="skill-tag">DigiCert</span>
+          <span class="skill-tag">SAP Keystore Manager</span>
+          <span class="skill-tag">SOC Audit Support</span>
+          <span class="skill-tag">GDPR</span>
+          <span class="skill-tag">Entitlement Validation</span>
+          <span class="skill-tag">Pipeline Compliance Checks</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">Project &amp; Delivery</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Scrum Lead</span>
+          <span class="skill-tag">Program Management</span>
+          <span class="skill-tag">Outsourced Team Leadership</span>
+          <span class="skill-tag">Executive Reporting</span>
+          <span class="skill-tag">Risk Management</span>
+          <span class="skill-tag">Jira</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">ServiceNow</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">// experience</p>
+    <h2 class="section-title">Where I've delivered</h2>
+    <div class="timeline">
+
+      <!-- SAP Labs India -->
+      <div class="timeline-item">
+        <div class="timeline-date">Feb 2018 — Dec 2026 · 8+ yrs</div>
+        <div class="timeline-company-row">
+          <img class="timeline-logo" src="./sap-logo.png" alt="SAP" />
+          <span class="timeline-company-name">SAP Labs India</span>
+        </div>
+        <div class="timeline-company-meta">Bangalore, India · Full-time</div>
+        <div class="timeline-subroles">
+
+          <div>
+            <div class="subrole-role">Senior DevOps / IT Cloud Operations / SRE / Program Management — SAP BTP Integration Suite</div>
+            <div class="subrole-date">Apr 2023 – Present</div>
+            <ul class="timeline-bullets">
+              <li>Delivered migration of 500+ SAP Process Integration tenants to SAP Integration Suite — including iFlow migration, data-route configuration, Edge Integration Cell setup for on-premise customers, and XSUAA/TRM configuration changes.</li>
+              <li>Program-managed the end-to-end SAP Integration Suite migration program — planning, stakeholder alignment, cross-team coordination, risk and dependency tracking, change and release governance, and progress reporting to senior leadership.</li>
+              <li>Built and maintained 50+ Jenkins and Concourse pipelines for provisioning, migration, validation, and reporting; administered BTP services including Event Mesh, Advanced Event Mesh, Cloud Connector, Destination Service, Work Zone, Global Accounts, IAS/IPS, and role collections.</li>
+              <li>Operated Kubernetes workloads with Helm and Argo CD/GitOps, provisioned SAP API Management infrastructure with Terraform and Ansible, and automated certificate lifecycle via HashiCorp Vault, DigiCert, and SAP Keystore Manager.</li>
+              <li>Built internal AI tools: Runbook Chat API (Python + RAG over ~300 runbooks, used daily by 20 engineers), Migration Status Assistant (LangChain log-to-report automation saving 3–5 hrs/week), and Quota Alerting MCP server that prevented 10+ outages.</li>
+              <li>Led an 18-member outsourced TCS delivery team; carried 24/7 on-call duty, managed incidents and compliance (SOC audit, GDPR data retention, entitlement validation), and presented weekly live-site reports to SVPs and Chief Product Owners.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="subrole-role">DevOps / IT Cloud Operations / SRE / SAP Project Management — SAP SuccessFactors</div>
+            <div class="subrole-date">Feb 2018 – Mar 2023</div>
+            <ul class="timeline-bullets">
+              <li>Managed tenant provisioning, order management, patching, and decommissioning across SuccessFactors landscapes (3,000–9,000+ tenants); coordinated migrations, cutover, and customer requests directly with Account Executives and Customer Engagement Executives.</li>
+              <li>Served as project manager and Scrum lead for large-scale Oracle-to-SAP HANA migration programs — end-to-end program planning, scoping, estimates, delivery tracking, risk and dependency management, resource planning, KPI reporting, and cross-team coordination.</li>
+              <li>Migrated 400+ customers from Monsoon private cloud to public cloud, led SAP HANA and PostgreSQL database migrations, and oversaw an 8-member Accenture SuccessFactors outsourced team while coaching TCS resources in first- and second-level reliability tasks.</li>
+              <li>Built Splunk monitoring landscapes across 20+ data centres on SUSE Linux (indexers, forwarders, dashboards, and alerts); wrote Python and Bash automation under an ITIL operating model with Power BI and Excel reporting.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Accenture -->
+      <div class="timeline-item">
+        <div class="timeline-date">Apr 2016 – Feb 2018 · 2 yrs</div>
+        <div class="timeline-company-row">
+          <img class="timeline-logo" src="./accenture-logo.png" alt="Accenture" />
+          <span class="timeline-company-name">Accenture</span>
+        </div>
+        <div class="timeline-company-meta">Cloud DevOps Engineer · Bangalore, India</div>
+        <ul class="timeline-bullets">
+          <li>Handled customer provisioning, order management, partner onboarding, and tenant operations in enterprise SAP cloud environments.</li>
+          <li>Automated cloud provisioning and deployments on AWS and Azure using Terraform, Ansible, Jenkins, and Git.</li>
+          <li>Configured monitoring, alerting, and SPC modelling to maintain platform reliability and smooth cutovers.</li>
+        </ul>
+      </div>
+
+      <!-- Wipro -->
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2014 – Apr 2016 · 2 yrs</div>
+        <div class="timeline-company-row">
+          <img class="timeline-logo" src="./wipro-logo.png" alt="Wipro" />
+          <span class="timeline-company-name">Wipro Infotech</span>
+        </div>
+        <div class="timeline-company-meta">System Engineer · Bangalore, India</div>
+        <ul class="timeline-bullets">
+          <li>Administered Linux and Windows servers, including patching, backups, disaster recovery, and SLA-bound maintenance.</li>
+          <li>Supported data centre operations, storage/capacity checks, and ITIL incident and ticket resolution.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- WORK -->
+  <section id="work">
+    <p class="section-label">// selected_work</p>
+    <h2 class="section-title">Built to solve<br />real problems</h2>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-tag">Python · FastMCP · MCP</div>
+        <div class="work-title">Quota Alerting MCP Server</div>
+        <div class="work-desc">Built an MCP server exposing live tenant quota and capacity metrics with configurable threshold alerts. Surface-area monitoring caught spikes before they hit limits, preventing 10+ outages across customer tenants.</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-tag">Python · RAG · SAP Document Grounding</div>
+        <div class="work-title">Runbook Chat API</div>
+        <div class="work-desc">Built a document-grounded search API over ~300 internal runbooks using Python, vector search, and SAP Document Grounding. Used daily by 20 engineers for fast, grounded answers during incident investigation.</div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-tag">Python · LangChain · LLM</div>
+        <div class="work-title">Migration Status Assistant</div>
+        <div class="work-desc">Automated daily leadership status updates by using LangChain to summarise migration logs into structured reports. Replaced a manual reporting cycle, saving 3–5 hours per week for the team.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <p class="section-label">// contact</p>
+      <h2 class="section-title">Let's talk</h2>
+      <p>Based in Munich, Germany — fully authorized to work. Open to DevOps, IT Cloud Operations, SRE, and SAP Program &amp; Project Management roles.</p>
+      <div class="contact-actions">
+        <a href="mailto:amaljom@gmail.com" class="btn-primary">Send an email →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    // © 2027 amal.jose
+  </footer>
+
+</body>
+</html>
