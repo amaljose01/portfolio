@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From DevOps Engineer to SAP Program Manager: What Changes and What Doesn't — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/pmtransition/1200/440" alt="From DevOps engineer to program manager" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">Leadership</span>
+    <h1 class="article-title">From DevOps Engineer to SAP Program Manager: What Changes and What Doesn't</h1>
+    <div class="article-meta">
+      <span>Mar 2025</span>
+      <span>7 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>The Inflection Point</h2>
+      <p>There's a point in a technical career where the most valuable thing you can do isn't write better infrastructure code. It's make sure the right things get built, in the right order, by the right people. I reached that point around year six at SAP, when I was running the SAP Integration Suite migration program for 500+ enterprise tenants while also managing the BTP operations platform and leading an 18-member outsourced delivery team. The work was still deeply technical — I was reviewing pipeline designs, unblocking infrastructure issues, making architectural calls on how we'd handle tenant data isolation during the migration. But the leverage point had shifted. Getting the program right mattered more than getting any individual piece of code perfect.</p>
+      <p>That shift is not a promotion away from technical work. It's a reorientation of where technical judgment gets applied. The engineers who struggle with the transition are usually the ones who try to keep doing the hands-on work at the same intensity while also taking on the coordination layer. That doesn't work — something gets dropped, and it's usually the coordination.</p>
+
+      <h2>What Changes: The Nature of Your Output</h2>
+      <p>As a DevOps engineer, your output is tangible and verifiable: a pipeline that runs green, an alert that fires correctly, a deployment that succeeds without rollback. The feedback loop is fast. You know within hours whether the thing you built works. As a program manager, your output is clarity — clear priorities, clear status, clear decisions. You are the person who removes ambiguity so that everyone else can move fast. The feedback loop is longer and much less immediate.</p>
+      <p>A program decision might take weeks to prove out. You adjust a dependency order, and it's not clear for a month whether that was the right call. You change how status is reported to leadership, and the effect on team morale takes weeks to surface. That delay between action and feedback requires a different kind of patience, and a different kind of confidence in your own judgment when you're operating without fast confirmation that you got it right.</p>
+
+      <h2>What Changes: Stakeholder Communication</h2>
+      <p>You become the interface between engineers and executives. That means translating "we're blocked on a third-party API endpoint that the partner team hasn't responded to in four days" into "this will delay wave 3 by two weeks; here is the mitigation plan and the updated commit date." Weekly reporting to SVPs and Chief Product Owners taught me to lead with impact, not activity. Nobody at SVP level wants a list of tasks completed. They want to know three things: are we on track, what is at risk right now, and what is being done about the risks.</p>
+      <p>Learning to give that answer concisely, accurately, and confidently — without over-engineering the communication into a 30-slide deck — took months. The first instinct from an engineering background is to show your work, to include the full context and the technical reasoning. That instinct is wrong for executive communication. One paragraph, three bullets, one clear ask. Everything else goes in the appendix for whoever wants to drill down.</p>
+
+      <h2>What Doesn't Change: Technical Credibility</h2>
+      <p>Engineers can tell immediately whether you understand what they're building. Technical credibility isn't about being the best coder in the room — in a program manager role, you aren't. It's about asking the right questions, spotting implausible estimates ("that migration will take half a day" when you know from experience it reliably takes three), and knowing when "it's complicated" is a real answer versus a stall. It's about being able to have a 10-minute conversation about a proposed architecture and walk away knowing whether the approach is sound.</p>
+      <p>The engineers I worked with were sharper when they knew I'd follow up on the details. That kept estimates honest and kept decisions grounded in what was actually feasible rather than what sounded good in a planning meeting. If you lose the technical foundation, you lose that. You become someone who moves tasks on a board rather than someone who can help the team think through a hard problem.</p>
+
+      <h2>What Doesn't Change: Ownership Mindset</h2>
+      <p>Whether you're writing a runbook or tracking a 500-tenant migration program, the mindset is the same: this is mine to get across the line. The specific shape of ownership changes — in engineering it's a pull request, a monitoring alert, a post-incident review. In program management it's a risk register, a weekly stakeholder call, a decision log that records why the tricky calls were made. But the underlying refusal to let things fall into ambiguity or someone else's queue is constant.</p>
+      <p>The engineers who make the best program managers are the ones who bring that ownership instinct with them when they make the transition. They don't wait for someone else to notice the blocked dependency. They don't accept "we're waiting on team X" as a final status. They find the right person in team X, understand the actual blocker, and either resolve it or escalate with enough context that it can be resolved quickly.</p>
+
+      <h2>What I'd Tell Someone Earlier in the Transition</h2>
+      <p>Don't abandon the technical work prematurely. The best program managers I've seen kept one hand in the technical details even as they spent most of their time on coordination and communication. It keeps your judgment calibrated and your credibility intact. The moment you stop being able to have a credible technical conversation is the moment engineers start filtering what they tell you, which means you lose visibility into the real risks.</p>
+      <p>And don't underestimate how much of program management is just removing friction — finding the right person, clearing the right blocker, making the right call when two teams are waiting on each other and neither has the authority or context to break the deadlock. That work doesn't feel heroic. There's no commit to point to, no dashboard that turns green. But it's what actually moves programs. After running the Integration Suite migration for two years, the clearest lesson is that good engineering and good program management aren't opposites. They're the same ownership instinct applied at different scopes.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;·&nbsp; <a href="./blog.html">← blog</a> &nbsp;·&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
