@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automating Certificate Lifecycle End-to-End: From Discovery to Rotation — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/certlifecycle/1200/440" alt="Certificate lifecycle automation" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">Automation</span>
+    <h1 class="article-title">Automating Certificate Lifecycle End-to-End: From Discovery to Rotation</h1>
+    <div class="article-meta">
+      <span>Apr 2025</span>
+      <span>9 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>Why Certificates Keep Expiring</h2>
+      <p>Certificate expiry incidents are entirely preventable, and yet they keep happening at scale. The pattern is always the same: someone provisions a certificate, records the expiry date somewhere impermanent — a wiki page, a calendar reminder, a mental note — the renewal reminder goes to an email address that changed when the team restructured, and three months later a customer sees a TLS error at 2 AM. The post-incident review identifies the same root cause it always does: manual process, single point of human memory, no automated fallback.</p>
+      <p>The fix isn't better humans or more reminders. It's removing humans from the renewal loop entirely. Discovery, tracking, renewal, and validation should all be automated. What follows is the pipeline we built for the SAP BTP environment, which now manages approximately 80% of the certificate estate automatically.</p>
+
+      <h2>Step 1: Discovery</h2>
+      <p>You can't manage what you can't see. Before building any automation, the first requirement was a complete inventory. A Python script queries SAP BTP service instance APIs, SAP API Management, and SAP Keystore Manager to enumerate every certificate in the environment. It runs weekly via a Jenkins pipeline. Output is a normalised record per certificate: subject, the SAP service or endpoint it's associated with, expiry date, last rotation date, and the owning team.</p>
+      <p>The first run of this script was revealing. The environment contained approximately 40% more certificates than anyone had manually tracked. Certificates issued for integrations that had since been decommissioned, certificates that had been renewed manually and uploaded to new locations without updating the original record, and certificates that had been provisioned by contractors with no handover documentation. The inventory was the foundation — without it, every subsequent step would have been operating on incomplete data.</p>
+
+      <h2>Step 2: Centralised Inventory and Early Warning</h2>
+      <p>The inventory data is stored in a SQLite database (later migrated to a Confluence page for team visibility and audit trail purposes). A daily cron job checks for certificates expiring within 30 days and sends a Slack notification to the owning team. Certificates expiring within 7 days trigger a PagerDuty alert, escalating to the on-call engineer regardless of time of day.</p>
+      <p>This two-stage alerting caught three near-miss expirations in the first month alone, before the automated renewal pipeline was ready to deploy. All three were certificates that the team had no active record of — they would have expired without any warning under the previous non-system. The 30-day warning window gives enough time for certificates that require manual steps (customer approval, third-party coordination) to be handled without rushing. The 7-day PagerDuty alert is the last line of defence for anything that slipped through the 30-day window.</p>
+
+      <h2>Step 3: Automated Renewal</h2>
+      <p>Two renewal paths depending on certificate type and issuer. For DigiCert-managed certificates: a Python script calls the DigiCert REST API to request a renewal, polls for issuance (typically 2–5 minutes), downloads the new certificate bundle, and uploads it to the target SAP service endpoint. For SAP Keystore Manager certificates: the BTP REST API handles both key generation and certificate upload in a single call chain without needing an external CA. Jenkins orchestrates the full sequence as a pipeline job, with each stage explicitly logged and timestamped:</p>
+      <pre><code>Stage 1: Identify expiring certs (< 30 days)
+Stage 2: Request renewal (DigiCert API or BTP API)
+Stage 3: Poll for issuance (timeout: 10 min)
+Stage 4: Upload new certificate to target service
+Stage 5: Validate (TLS connectivity test)
+Stage 6: Archive previous cert to HashiCorp Vault
+Stage 7: Update inventory</code></pre>
+      <p>The ordering matters: validation happens before the previous certificate is archived. If the new certificate fails validation, the old one is still the active certificate on the service — it has not been touched. The archive step only runs after a confirmed-good rotation.</p>
+
+      <h2>Step 4: Validation and Rollback</h2>
+      <p>After every rotation, the pipeline runs a TLS connectivity test against each endpoint that uses the rotated certificate. The validation checks four things: the certificate is valid (not expired), it has the correct subject (matches what was requested), it is trusted by the expected CA chain, and the endpoint responds successfully over HTTPS. All four must pass for the rotation to be considered complete.</p>
+      <p>If validation fails at any stage, the pipeline automatically retrieves the previous certificate from HashiCorp Vault — where it was stored immediately before the rotation attempt — and re-uploads it to restore the original state. A PagerDuty alert fires immediately with the failure details. The engineer who responds gets a full log of exactly which validation check failed and what the TLS handshake returned.</p>
+      <p>This rollback capability was the most important design decision in the whole pipeline. It turned a potentially risky, high-stakes automated process into one the team was comfortable letting run without supervision. The fear with certificate automation is always "what if it breaks something." The answer to that fear is a rollback that runs faster than a human could respond.</p>
+
+      <h2>Results</h2>
+      <p>Automated renewal now covers approximately 80% of certificates in the SAP BTP environment. The remaining 20% require manual steps: third-party-issued certificates with complex approval workflows, certificates tied to legacy systems not reachable via API, and certificates requiring customer sign-off before rotation. These are tracked in the inventory and alerted on; they simply follow a human-in-the-loop process rather than the fully automated one.</p>
+      <p>Zero unplanned certificate expiry incidents since the pipeline went live. The weekly inventory run takes 4 minutes. The end-to-end renewal pipeline — from trigger to validated completion — runs in under 20 minutes. What was previously a stressful, sporadically-executed manual process that depended on calendar reminders not falling through the cracks is now background automation that the team largely does not think about. That invisibility is the goal. Certificate management should not be a thing engineers have to manage — it should just work.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;·&nbsp; <a href="./blog.html">← blog</a> &nbsp;·&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
