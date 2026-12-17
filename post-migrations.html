@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>500+ Tenant Migrations: What Running a Large-Scale SAP Program Actually Looks Like — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/tenantmig/1200/440" alt="Large-scale migration project dashboard and tracking board" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">SAP Program Management</span>
+    <h1 class="article-title">500+ Tenant Migrations: What Running a Large-Scale SAP Program Actually Looks Like</h1>
+    <div class="article-meta">
+      <span>Aug 2025</span>
+      <span>11 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>How It Started</h2>
+      <p>When SAP decided to migrate customers from SAP Process Integration (PI) to SAP Integration Suite, the number "500+ tenants" felt manageable on a roadmap slide. It was a substantial number, but it was bounded, it had a timeline, and there was a migration tool that automated a significant portion of the iFlow conversion work. I signed on as PM and DevOps lead expecting a large but tractable logistics problem.</p>
+      <p>The reality that emerged over the first few months was different. Each tenant had its own iFlow configurations. Some had on-premise connectivity requirements that needed Edge Integration Cell deployment — a hardware and software provisioning task with multi-week lead times. Some had XSUAA and TRM configurations that had to be rebuilt from scratch because the target environment's authentication model differed from the source. And some had third-party API dependencies that weren't under anyone's control, with no clear owner to coordinate with. The technical migration was real work. The program management layer on top was just as complex.</p>
+
+      <h2>Building the Intake and Triage Framework</h2>
+      <p>Before moving a single tenant, we built a migration readiness assessment. Each tenant was scored across five dimensions: iFlow complexity (number of iFlows, presence of custom adapters, scripting); data route configuration requirements; Edge Integration Cell requirement for on-premise connectivity; known blockers such as dependency on systems not yet migrated; and customer tier, which determined the blast radius of a failed cutover.</p>
+      <p>This produced a prioritised migration backlog — not just a list of tenants, but a sequenced plan. High-complexity tenants with no blockers went into early waves. The intent was to surface systemic problems early, while there was still time to design solutions, rather than discovering them in wave 15 when the program was behind schedule and everyone was watching. That sequencing decision paid off significantly — we found two categories of issue in waves 1–3 that would have caused major delays if we'd encountered them in later waves.</p>
+
+      <h2>What the Technical Migration Actually Involves</h2>
+      <p>Each migration followed a defined sequence. First, iFlow analysis and automated migration using the SAP Integration Suite migration tool — this converted the majority of standard iFlows automatically, with exceptions flagged for manual review. Second, manual remediation for iFlows with scripting or custom adapters that the tool couldn't handle. Third, Edge Integration Cell deployment and configuration for tenants with on-premise connectivity. Fourth, XSUAA client credential updates and TRM role collection changes. Fifth, data route reconfiguration. Sixth, cutover planning with the customer, including downtime window agreement and rollback criteria. Finally, go-live validation and a hypercare period of 5–10 business days.</p>
+      <p>For straightforward tenants, the migration team could complete the full sequence in a single day. For tenants with scripted iFlows, on-premise connectivity, and complex authentication configurations, two weeks was realistic. The distribution wasn't uniform — roughly 60% of tenants fell into the fast category, 30% were medium complexity, and 10% required extended effort. That 10% consumed a disproportionate share of team attention throughout the program.</p>
+
+      <h2>Stakeholder Management at Scale</h2>
+      <p>The 18-member TCS delivery team needed clear swim lanes — who owned each migration step, what "done" looked like, and what the escalation path was for each category of blocker. I ran weekly live-site reports to SVPs and Chief Product Owners, which meant translating technical status into business terms: how many tenants migrated this week, what's the projected completion date for the current wave, what's blocking the next wave, and what's the risk to the overall program timeline.</p>
+      <p>The hardest part of stakeholder management isn't the communication itself — it's making sure the status you're reporting is accurate before you say it. Optimistic status reporting is a failure mode that compounds quickly: once you've told a VP that a blocker is on track to resolve, changing that assessment requires explaining what changed and why the original assessment was wrong. I built a weekly status validation process where team leads confirmed their reported statuses against actual work completed before the report went out. It added 90 minutes to the reporting cycle and was worth every minute of it.</p>
+
+      <h2>What Nearly Derailed It</h2>
+      <p>Three things created disproportionate delays. First, undocumented customer customisations: tenants that had modified their PI setup in ways not captured in any system documentation required manual investigation before migration could begin. We eventually built a pre-migration discovery scan that surfaced these configurations automatically, but it came three months into the program, after several waves had already hit this problem.</p>
+      <p>Second, Edge Integration Cell sizing. Our initial capacity estimates were based on average iFlow throughput data, which masked significant variance. High-volume tenants required hardware configurations we hadn't provisioned. Procurement and hardware delivery added weeks of delay to affected tenants — not engineering delay, just calendar time waiting for physical infrastructure. Variance in workload profiles is something you have to model explicitly; average-based estimates will fail you.</p>
+      <p>Third, the last 10% of tenants. In every large migration program, the final cohort contains the hardest cases: the ones with multiple simultaneous blockers, legacy dependencies that predate current documentation standards, and the most risk-averse customers — who have often avoided migration precisely because they're running something nonstandard. Budget 40% of your timeline for 10% of the work. If you're on track when you hit 90% completion, you're likely behind where you think you are.</p>
+
+      <h2>What I'd Do Differently</h2>
+      <p>Automate the readiness assessment earlier. We built it after the program started, which meant early waves were planned on incomplete data. Build the status dashboard before the first migration, not in month three when you're already scrambling. And allocate explicit budget for blocker resolution from day one — most program delays aren't caused by slow migration execution. They're caused by blockers that sit unresolved for days or weeks because nobody is explicitly responsible for unblocking them.</p>
+      <p>After 500+ tenant migrations and two years running this program, the clearest lesson is that the technical work is the solvable part. The migration tool, the Edge Integration Cell deployments, the iFlow remediations — all of that has well-defined answers. The program management layer — keeping the team aligned, stakeholders accurately informed, blockers actively resolved, and the roadmap honest when reality diverges from the plan — is what determines whether the program actually delivers. That's the work that doesn't appear on the technical architecture diagram, and it's the work that matters most.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;&middot;&nbsp; <a href="./blog.html">← blog</a> &nbsp;&middot;&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
