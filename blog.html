@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f0f2f5;
+      --bg-card: #ffffff;
+      --bg-card2: #e8eaed;
+      --accent: #0f766e;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: rgba(0,0,0,0.09);
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(11,15,26,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: #6ee7e0;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a.active { color: #fff; }
+
+    /* ===== BLOG HERO ===== */
+    .blog-hero {
+      padding: 8rem 3rem 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .blog-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .blog-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .blog-title span { color: var(--accent); }
+
+    .blog-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ===== FEATURED POST ===== */
+    .featured-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 2.5rem;
+    }
+
+    .featured-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 400px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.1);
+    }
+
+    .featured-image { overflow: hidden; }
+
+    .featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .featured-card:hover .featured-image img { transform: scale(1.04); }
+
+    .featured-body {
+      padding: 2.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .post-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(15,118,110,0.1);
+      border: 1px solid rgba(15,118,110,0.2);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      margin-bottom: 1.1rem;
+      width: fit-content;
+    }
+
+    .featured-title {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      color: var(--text);
+    }
+
+    .featured-excerpt {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .chip {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--bg-card2);
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      opacity: 0.7;
+    }
+
+    /* ===== POSTS GRID ===== */
+    .posts-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 6rem;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.09);
+    }
+
+    .card-image {
+      overflow: hidden;
+      height: 192px;
+      flex-shrink: 0;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .post-card:hover .card-image img { transform: scale(1.06); }
+
+    .card-body {
+      padding: 1.4rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+
+    .card-excerpt {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.75;
+      margin-bottom: 0.9rem;
+      flex: 1;
+    }
+
+    .card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      opacity: 0.65;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 2rem 3rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .featured-card { grid-template-columns: 1fr; min-height: auto; }
+      .featured-image { height: 240px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .blog-hero, .featured-wrap, .posts-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .posts-grid { grid-template-columns: 1fr; }
+      .blog-hero { padding-top: 6.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="#" class="active">Blog</a></li>
+    </ul>
+  </nav>
+
+  <!-- BLOG HERO -->
+  <div class="blog-hero">
+    <p class="blog-eyebrow">// notes from the field</p>
+    <h1 class="blog-title">Writing on <span>SAP, DevOps,</span><br>and AI Engineering</h1>
+    <p class="blog-desc">
+      Ten years of shipping SAP enterprise platforms — things I learned building AI tools, running migration programs, and operating at scale. Written for engineers who want the practical version.
+    </p>
+  </div>
+
+  <!-- FEATURED POST: Getting Started with SAP Joule Studio -->
+  <div class="featured-wrap">
+    <a href="./post-joule-studio.html" class="featured-card">
+      <div class="featured-image">
+        <img src="https://picsum.photos/seed/saploule/900/500" alt="SAP Joule Studio developer workspace" loading="lazy" />
+      </div>
+      <div class="featured-body">
+        <span class="post-badge">SAP AI · Featured</span>
+        <h2 class="featured-title">Getting Started with SAP Joule Studio</h2>
+        <p class="featured-excerpt">
+          SAP Joule Studio is the developer-facing layer of SAP's AI strategy — a workspace for building, testing, and deploying AI-powered workflows embedded inside SAP applications. Having worked with Joule in a production BTP environment, I want to walk through the actual developer experience: how to set it up on BTP, the key concepts (Actions, Workflows, Document Grounding), and what caught me off guard once I moved beyond the documentation and started building for real workloads.
+        </p>
+        <div class="chip-row">
+          <span class="chip">SAP BTP Setup</span>
+          <span class="chip">AI Actions</span>
+          <span class="chip">Workflow Design</span>
+          <span class="chip">Document Grounding</span>
+          <span class="chip">SAP AI Core</span>
+        </div>
+        <div class="post-meta">
+          <span>Dec 2025</span>
+          <span>10 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- POSTS GRID -->
+  <div class="posts-wrap">
+    <div class="posts-grid">
+
+      <!-- Post 2: LLMs, RAG, Vector Search -->
+      <a href="./post-llm-rag.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/llmvector/800/440" alt="LLMs and RAG for enterprise engineers" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">AI Engineering</span>
+          <h3 class="card-title">LLMs, RAG, and Vector Search: What Enterprise Engineers Actually Need to Know</h3>
+          <p class="card-excerpt">
+            There's a lot of noise around large language models. What matters for enterprise engineers isn't the theory — it's the architecture decisions that determine whether your AI system actually works in production: retrieval quality, chunking strategy, context window management, and the gap between a demo and something your colleagues actually trust and use every day.
+          </p>
+          <div class="card-chips">
+            <span class="chip">RAG Architecture</span>
+            <span class="chip">Vector Search</span>
+            <span class="chip">Chunking</span>
+            <span class="chip">Enterprise LLMs</span>
+          </div>
+          <div class="card-meta">
+            <span>Nov 2025</span>
+            <span>12 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 3: SAP Conversational AI / Recast AI -->
+      <a href="./post-recast-ai.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/recastai/800/440" alt="SAP Conversational AI — my first AI project" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">SAP AI</span>
+          <h3 class="card-title">My First SAP AI Project: SAP Conversational AI (formerly Recast AI)</h3>
+          <p class="card-excerpt">
+            Before Joule, before LangChain, there was Recast AI — later rebranded as SAP Conversational AI. It was my first real AI project: building an internal chatbot for operational queries at SAP SuccessFactors. What I learned about intent recognition, entity extraction, training data quality, and the limits of rule-based NLU still shapes how I approach conversational AI.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Intent Recognition</span>
+            <span class="chip">NLU</span>
+            <span class="chip">SAP BTP</span>
+            <span class="chip">Dialogue Design</span>
+          </div>
+          <div class="card-meta">
+            <span>Oct 2025</span>
+            <span>8 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 4: Building an MCP Server with Git -->
+      <a href="./post-mcp-server.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/mcpserver/800/440" alt="Building an MCP server using Git" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">AI Engineering</span>
+          <h3 class="card-title">Building an MCP Server: A Git-Powered Example</h3>
+          <p class="card-excerpt">
+            Model Context Protocol (MCP) is Anthropic's open standard for giving LLMs structured, real-time access to external tools and data sources. I built an MCP server for internal quota alerting at SAP — but to explain the concept clearly, here's a simpler walkthrough: an MCP server that exposes your Git repository's history, commits, and diffs as live context for any LLM.
+          </p>
+          <div class="card-chips">
+            <span class="chip">FastMCP</span>
+            <span class="chip">Python</span>
+            <span class="chip">Git Integration</span>
+            <span class="chip">Tool Definitions</span>
+          </div>
+          <div class="card-meta">
+            <span>Sep 2025</span>
+            <span>9 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 5: 500+ Tenant Migrations -->
+      <a href="./post-migrations.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/tenantmig/800/440" alt="SAP Integration Suite tenant migration program" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">SAP Program Management</span>
+          <h3 class="card-title">500+ Tenant Migrations: What Running a Large-Scale SAP Program Actually Looks Like</h3>
+          <p class="card-excerpt">
+            When we started the SAP Integration Suite migration program, 500+ tenants felt like a number on a slide. By month three, it was a web of dependencies, customer SLAs, cutover windows, Edge Integration Cell setups, and stakeholder calls. The technical work was the easy part. Here's the program framework — from intake to sign-off — that kept it on track.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Migration Planning</span>
+            <span class="chip">Change Governance</span>
+            <span class="chip">Stakeholder Mgmt</span>
+            <span class="chip">Risk Tracking</span>
+          </div>
+          <div class="card-meta">
+            <span>Aug 2025</span>
+            <span>11 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 6: Runbook Chat API with RAG -->
+      <a href="./post-runbook-api.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/runbookapi/800/440" alt="Runbook Chat API with RAG and document grounding" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">AI Engineering</span>
+          <h3 class="card-title">Building a Runbook Chat API with RAG and SAP Document Grounding</h3>
+          <p class="card-excerpt">
+            Engineers waste hours during incidents searching through runbooks. I built an internal chat API that answers operational questions in real time by searching ~300 runbooks using retrieval-augmented generation. Here's the full architecture: document ingestion, chunking strategy, vector storage, retrieval, re-ranking — plus what didn't work in the first three attempts.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Python</span>
+            <span class="chip">RAG</span>
+            <span class="chip">FastAPI</span>
+            <span class="chip">Doc Grounding</span>
+          </div>
+          <div class="card-meta">
+            <span>Jul 2025</span>
+            <span>13 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 7: GitOps with Argo CD on SAP BTP -->
+      <a href="./post-gitops.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/argocdops/800/440" alt="GitOps at scale with Argo CD on SAP BTP Kubernetes" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">DevOps</span>
+          <h3 class="card-title">GitOps at Scale: Structuring Argo CD for SAP BTP Kubernetes Workloads</h3>
+          <p class="card-excerpt">
+            Argo CD is easy to get started with. It's harder to structure correctly when you have multiple environments, teams deploying independently, and a platform that dozens of services depend on. This is the ApplicationSet configuration, sync-wave strategy, and app-of-apps pattern that actually held up at SAP BTP production scale.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Argo CD</span>
+            <span class="chip">ApplicationSets</span>
+            <span class="chip">Helm</span>
+            <span class="chip">Sync Waves</span>
+          </div>
+          <div class="card-meta">
+            <span>Jun 2025</span>
+            <span>10 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 8: Building Splunk for SAP -->
+      <a href="./post-splunk.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/splunkmon/800/440" alt="Building a Splunk monitoring landscape across 20+ SAP data centres" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Observability</span>
+          <h3 class="card-title">Building a 20+ Data Centre Splunk Landscape for SAP</h3>
+          <p class="card-excerpt">
+            When I joined SuccessFactors operations, monitoring was a patchwork of scripts and manual checks across a growing global infrastructure. By the time I transitioned teams, we had a centralised Splunk landscape spanning 20+ data centres — with heavy forwarders, indexers, search heads, and compliance-ready log retention. Here's how we designed and built it.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Splunk Architecture</span>
+            <span class="chip">Heavy Forwarders</span>
+            <span class="chip">Dashboards</span>
+            <span class="chip">Log Retention</span>
+          </div>
+          <div class="card-meta">
+            <span>May 2025</span>
+            <span>10 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 9: Certificate Lifecycle Automation -->
+      <a href="./post-certificates.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/certlifecycle/800/440" alt="End-to-end certificate lifecycle automation" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Automation</span>
+          <h3 class="card-title">Automating Certificate Lifecycle End-to-End: From Discovery to Rotation</h3>
+          <p class="card-excerpt">
+            Certificate expiry incidents are entirely preventable, yet they keep happening at scale. I built a pipeline that discovers certificates across SAP BTP services, tracks expiry in a centralised inventory, triggers automated renewal via DigiCert and SAP Keystore Manager, and validates the result — zero manual steps. Here's the full architecture.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Python</span>
+            <span class="chip">Jenkins</span>
+            <span class="chip">HashiCorp Vault</span>
+            <span class="chip">DigiCert</span>
+          </div>
+          <div class="card-meta">
+            <span>Apr 2025</span>
+            <span>9 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 10: DevOps to SAP Program Manager -->
+      <a href="./post-devops-to-pm.html" class="post-card">
+        <div class="card-image">
+          <img src="https://picsum.photos/seed/pmtransition/800/440" alt="From DevOps engineer to SAP program manager" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Leadership</span>
+          <h3 class="card-title">From DevOps Engineer to SAP Program Manager: What Changes and What Doesn't</h3>
+          <p class="card-excerpt">
+            There's a point in a technical career where the most valuable thing you can do isn't write better infrastructure code — it's make sure the right things get built, in the right order, by the right people. Here's what shifting into program management at SAP taught me about delivery at scale, and what I'd tell someone earlier in that transition.
+          </p>
+          <div class="card-chips">
+            <span class="chip">Program Management</span>
+            <span class="chip">Team Leadership</span>
+            <span class="chip">SAP Delivery</span>
+            <span class="chip">Career</span>
+          </div>
+          <div class="card-meta">
+            <span>Mar 2025</span>
+            <span>7 min read</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <footer>
+    // © 2027 amal.jose &nbsp;·&nbsp; <a href="./portfolio.html">← back to portfolio</a>
+  </footer>
+
+</body>
+</html>
