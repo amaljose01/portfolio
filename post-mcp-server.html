@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building an MCP Server: A Git-Powered Example — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/mcpserver/1200/440" alt="Terminal showing a running MCP server process" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">AI Engineering</span>
+    <h1 class="article-title">Building an MCP Server: A Git-Powered Example</h1>
+    <div class="article-meta">
+      <span>Sep 2025</span>
+      <span>9 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>What is MCP?</h2>
+      <p>Model Context Protocol (MCP) is an open standard from Anthropic for giving large language models structured, real-time access to external tools and data sources. An MCP server exposes a set of tools — callable functions with JSON schemas — over a standard transport (stdio or HTTP). The LLM client discovers these tools at runtime and calls them when relevant to the user's query.</p>
+      <p>This is how Claude Desktop connects to external systems: file systems, databases, APIs, and custom internal tools. The key value of MCP over direct tool calling is standardisation — one server works with any MCP-compatible client. You write your tools once; they're usable by any agent, any IDE plugin, any chat interface that speaks the protocol. It's the difference between building a proprietary integration and publishing an open API.</p>
+
+      <h2>Why MCP Over Direct Tool Calling?</h2>
+      <p>If you're using a single LLM API, you can define tools directly in the API call — just pass a JSON schema alongside your messages. That works fine for a single application. MCP makes sense when you want your tools to be reusable across multiple LLM clients, or when you want to separate tool logic from the application that calls it. With MCP, your Git tools live in a separate Python process. Any MCP client — Claude Desktop, a custom chat app, an agentic pipeline — can discover and use them without you rewriting the tool definitions for each client.</p>
+      <p>There's also an operational benefit: an MCP server is independently deployable and independently restartable. If the tool logic needs to change, you update the server without touching the clients that use it. For enterprise tooling that serves multiple teams, that separation of concerns has real value.</p>
+
+      <h2>Building the Git MCP Server with FastMCP</h2>
+      <p>FastMCP is a Python library that makes building MCP servers straightforward. Here's a minimal Git server that exposes three tools: listing recent commits, retrieving a full diff, and searching commit messages by keyword.</p>
+
+<pre><code>from fastmcp import FastMCP
+import subprocess
+
+mcp = FastMCP("git-context")
+
+@mcp.tool()
+def get_recent_commits(limit: int = 10) -> str:
+    """Return the last N git commits with messages and authors."""
+    result = subprocess.run(
+        ["git", "log", f"--max-count={limit}", "--oneline", "--no-merges"],
+        capture_output=True, text=True
+    )
+    return result.stdout
+
+@mcp.tool()
+def get_diff(commit_hash: str) -> str:
+    """Return the full diff for a given commit hash."""
+    result = subprocess.run(
+        ["git", "show", commit_hash, "--stat", "--patch"],
+        capture_output=True, text=True
+    )
+    return result.stdout
+
+@mcp.tool()
+def search_commits(query: str) -> str:
+    """Search commit messages for a keyword."""
+    result = subprocess.run(
+        ["git", "log", "--oneline", "--grep", query],
+        capture_output=True, text=True
+    )
+    return result.stdout
+
+if __name__ == "__main__":
+    mcp.run()</code></pre>
+
+      <p>The <code>@mcp.tool()</code> decorator registers the function as a discoverable tool. The docstring becomes the tool description — the LLM uses it to decide when to call the tool and to explain to users what the tool does. The function signature becomes the input schema automatically, with type annotations mapping to JSON Schema types. This is the core ergonomic win of FastMCP: you write normal Python functions and the protocol machinery is handled for you.</p>
+
+      <h2>Connecting to Claude Desktop</h2>
+      <p>Add an entry to <code>claude_desktop_config.json</code> (usually at <code>~/Library/Application Support/Claude/</code> on macOS):</p>
+
+<pre><code>{
+  "mcpServers": {
+    "git-context": {
+      "command": "python",
+      "args": ["/path/to/server.py"]
+    }
+  }
+}</code></pre>
+
+      <p>Restart Claude Desktop and it will discover your tools automatically on startup. You can now ask Claude questions like "what changed in the last 5 commits?" and it will call <code>get_recent_commits</code>, read the output, and answer based on real data from your repository. The tool calls are visible in the Claude Desktop UI — you can see exactly what data the model retrieved and used to form its answer, which helps when debugging unexpected responses.</p>
+      <p>For HTTP transport instead of stdio, FastMCP supports that too. HTTP transport is the right choice when you want to run the server on a remote host and have multiple clients connect to it, or when your tooling environment makes subprocess management inconvenient.</p>
+
+      <h2>The SAP Quota Alerting MCP Server</h2>
+      <p>What I actually built at SAP was more complex: an MCP server that exposed tools for checking BTP quota usage across service plans, querying quota consumption history over configurable time windows, and triggering alerting rules against defined thresholds. Each tool returned structured data from the BTP Resource Management API, formatted as markdown tables the LLM could read and reason about directly.</p>
+      <p>When an LLM was answering questions about resource capacity — "are we close to hitting the Event Mesh quota in the EU20 region?" — it called these tools to get live data rather than reasoning from stale context. The model could identify trends, calculate days-to-threshold based on current consumption rates, and flag services that were growing faster than their quota headroom allowed. This combination of live data retrieval and LLM-driven analysis prevented more than 10 quota-related outages over six months by surfacing warning conditions that weren't visible in any existing dashboard.</p>
+
+      <h2>Key Takeaways</h2>
+      <p>MCP is the right abstraction for connecting LLMs to live systems when you want reusability and clean separation between tool logic and application logic. FastMCP makes the implementation fast enough that you can prototype a working server in an afternoon. The most important thing to get right is the tool description — it's the interface between natural language intent and your backend logic, and a vague description causes the model to call the wrong tool or call the right tool at the wrong time.</p>
+      <p>Start with the simplest possible tool that returns something useful, get end-to-end flow working, and then expand. The temptation is to build ten tools before testing any of them. Resist it — a single well-tested tool that works reliably is worth more than ten tools you haven't validated in context.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;&middot;&nbsp; <a href="./blog.html">← blog</a> &nbsp;&middot;&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
