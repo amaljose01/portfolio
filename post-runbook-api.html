@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a Runbook Chat API with RAG and SAP Document Grounding — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/runbookapi/1200/440" alt="Runbook Chat API with RAG" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">AI Engineering</span>
+    <h1 class="article-title">Building a Runbook Chat API with RAG and SAP Document Grounding</h1>
+    <div class="article-meta">
+      <span>Jul 2025</span>
+      <span>13 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>The Problem</h2>
+      <p>During incidents, engineers at SAP BTP were spending 15–20 minutes searching through Confluence pages, SharePoint docs, and PDF runbooks to find the right procedure. The information existed — finding it under pressure, with an incident clock running, was the problem. The runbook library had grown to around 300 documents over five years. Nobody had time to read all of them, and search was keyword-based: if you didn't know the exact phrase the runbook author had used, you wouldn't find it.</p>
+      <p>That's a solvable problem. The documents are there. The semantic meaning is there. What was missing was an interface that could retrieve relevant content from across the whole corpus and surface it in response to a natural-language question. That's the gap RAG was designed to close.</p>
+
+      <h2>Architecture Overview</h2>
+      <p>The solution is a FastAPI server that wraps a RAG pipeline. The request lifecycle is straightforward: the user sends a question, the server embeds the query, SAP Document Grounding service returns the top matching chunks from the runbook vector index, those chunks are assembled into a system prompt, an LLM call with temperature 0.1 is made for factual consistency, and the response is returned to the caller.</p>
+      <p>SAP Document Grounding handles the vector index end-to-end — we push documents to it and query it at inference time. This keeps the sensitive runbook content inside the SAP infrastructure boundary, which was a hard requirement from the security team. We didn't have to build or manage the embedding model or the vector store ourselves — Document Grounding abstracts both.</p>
+
+      <h2>Document Ingestion Pipeline</h2>
+      <p>The corpus: 300 runbooks, a mix of Markdown files and PDFs accumulated over five years of operations work. Parsing strategy: PyMuPDF for PDFs (it handles multi-column layouts better than most alternatives, and several of our runbooks were formatted that way), direct read for Markdown. For tables and structured procedures, PyMuPDF's table extraction was accurate enough to use without post-processing.</p>
+      <p>Chunking strategy settled at 500-token chunks with 50-token overlap and sentence-aware boundaries — meaning we never cut in the middle of a sentence. Each chunk is tagged with metadata: the document title, the owning team, and the last-updated date. That metadata travels with the chunk all the way through to the LLM prompt. All chunks are pushed to SAP Document Grounding via its REST ingestion API, which handles embedding and indexing internally. Full re-ingestion runs weekly via a Jenkins pipeline to pick up updated or newly added runbooks.</p>
+
+      <h2>The RAG Query Pipeline</h2>
+      <pre><code>async def answer_question(user_query: str) -> str:
+    # 1. Retrieve relevant chunks
+    chunks = await doc_grounding.search(
+        query=user_query,
+        top_k=5,
+        min_score=0.68
+    )
+
+    # 2. Build system prompt
+    context = "\n\n---\n\n".join(
+        f"[{c.metadata['title']}]\n{c.text}" for c in chunks
+    )
+    system = (
+        "You are an SAP BTP operations assistant. "
+        "Answer using only the runbook excerpts below. "
+        "If the answer is not in the excerpts, say so.\n\n"
+        + context
+    )
+
+    # 3. LLM call
+    response = await llm.chat(
+        system=system,
+        user=user_query,
+        temperature=0.1
+    )
+    return response</code></pre>
+      <p>The <code>min_score=0.68</code> threshold is calibrated against our specific corpus — it was tuned by testing with 50 real incident queries and checking whether the returned chunks were actually relevant. Below 0.68, too many irrelevant chunks appeared in the context. Above 0.72, we started missing valid but less-precisely-worded matches. The <code>top_k=5</code> gives enough context for most procedures without overwhelming the prompt with redundant content.</p>
+
+      <h2>What Didn't Work in the First Three Attempts</h2>
+      <p>Reaching the final chunking strategy took three failed attempts, each of which taught something specific.</p>
+      <p><strong>Attempt 1: raw paragraph splits.</strong> Mid-procedure chunks lost the context of what step they were part of. A chunk might contain "run this command" with no indication of which system or which failure scenario it applied to. Retrieval scores were reasonable but the actual answers were confusing.</p>
+      <p><strong>Attempt 2: 1,500-token chunks.</strong> Responses were slow and contained large amounts of irrelevant content surrounding the useful lines. The LLM had too much noise to filter and produced verbose, unfocused answers. Token cost per query also tripled.</p>
+      <p><strong>Attempt 3: no document metadata in chunks.</strong> The LLM couldn't tell which runbook a step came from. When two runbooks described different recovery procedures for superficially similar errors, responses mixed steps from both — producing procedures that didn't correspond to any real runbook and would have been dangerous to follow during an incident.</p>
+      <p>The fix: 500-token sentence-aware chunks with metadata headers at the top of each chunk. The metadata header takes two tokens and resolves the attribution problem entirely.</p>
+
+      <h2>Adoption and Impact</h2>
+      <p>Rolled out to the BTP operations team of 20 engineers. Usage settled at 8–12 queries per engineer per day during on-call shifts — consistent enough that we could see it had genuinely entered the workflow rather than being used occasionally out of curiosity. After 30 days, the team norm became "check the chat first before searching Confluence."</p>
+      <p>Average time-to-answer for runbook queries dropped from roughly 12 minutes to under 2 minutes. For a team doing 24/7 on-call rotation, that's a meaningful reduction in incident cognitive load. The right procedure appearing in 90 seconds rather than 15 minutes changes what it feels like to work an incident at 2 AM.</p>
+
+      <h2>What's Next</h2>
+      <p>Three improvements are on the roadmap. First: multi-turn conversation — maintaining context across a troubleshooting session so that follow-up questions like "what if that doesn't work?" resolve correctly to the same incident thread. Second: an automated feedback loop where engineers can flag incorrect or outdated answers, feeding those signals back into improving chunk quality and triggering runbook review. Third: integration with the incident management system so the tool can be invoked automatically when a PagerDuty alert fires, pre-loading context from the most relevant runbooks before the engineer even opens their laptop.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;·&nbsp; <a href="./blog.html">← blog</a> &nbsp;·&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
