@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First SAP AI Project: SAP Conversational AI (formerly Recast AI) — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/recastai/1200/440" alt="Chatbot conversation flow interface" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">SAP AI</span>
+    <h1 class="article-title">My First SAP AI Project: SAP Conversational AI (formerly Recast AI)</h1>
+    <div class="article-meta">
+      <span>Oct 2025</span>
+      <span>8 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>The Problem We Were Solving</h2>
+      <p>In 2020, the SuccessFactors operations team was fielding the same handful of questions every week: what's the status of this system, how do I route this ticket, when is the next maintenance window for DC-X? The answers existed — they were in runbooks, in Confluence, in emails — but finding them under time pressure was friction nobody needed. First-line support spent a meaningful fraction of their time answering questions that, in an ideal world, a user could answer themselves in thirty seconds.</p>
+      <p>Building a chatbot on SAP Conversational AI — which had recently been rebranded from Recast AI after SAP's acquisition — felt like the right answer. The platform was already available in our BTP entitlement, the team had budget to experiment, and the problem was well-scoped enough that a chatbot with 15–20 intents would cover the majority of inbound queries. I volunteered to lead the project. It turned into the most instructive thing I've worked on.</p>
+
+      <h2>What SAP Conversational AI Actually Is</h2>
+      <p>SAP Conversational AI is an NLU-first chatbot platform. You define intents (categories of user requests — like <code>get_system_status</code> or <code>report_incident</code>), entities (structured values extracted from user messages — like a system name or ticket ID), and dialogues (branching conversation flows that determine how the bot responds to each intent). The model is trained on example utterances you provide for each intent.</p>
+      <p>Under the hood, it's a text classification model — not an LLM. It doesn't generate responses; it matches patterns. When a user sends a message, the platform scores the message against each intent's example utterances and returns the highest-confidence match. Your dialogue flow then executes the appropriate response branch. This matters because it means the system's coverage is entirely bounded by what you've labelled — anything outside that boundary is a problem.</p>
+
+      <h2>Training the Model</h2>
+      <p>The hardest part wasn't the training accuracy — it was writing enough sample utterances. We had 15 intents and needed at least 100–200 varied phrasings per intent before the confidence scores were production-ready. That's up to 3,000 labelled examples, written by hand. The model itself trained in minutes. The data collection took weeks of unglamorous work: writing variations, testing them, writing more variations when the classifier confused similar intents, and testing again.</p>
+      <p>We learned early that phrasing variety mattered more than volume. Fifty genuinely different utterances — varying in sentence structure, vocabulary, and formality level — beat 200 slight variations of the same phrasing by a significant margin. A common mistake is seeding intents with five or ten examples and then paraphrasing each one three or four times. The model overfits to your paraphrase patterns and fails to generalise to real user language. Real user language is messier, shorter, and more idiomatic than any engineer's example set.</p>
+
+      <h2>Where It Broke Down</h2>
+      <p>Out-of-scope queries were the biggest problem. The model had no "I don't understand" capability by default — it would confidently misclassify a novel query as the closest-matching known intent. Users would get confidently wrong answers, which is worse than no answer. We eventually built a fallback intent with utterances designed to match confusion and reroute those queries to a human, but it was a constant game of whack-a-mole.</p>
+      <p>Multi-turn context was also hard. The dialogue builder made simple linear flows easy and complex branching flows very messy. When a user's second message depended on what the bot had just told them, tracking that state required workarounds that felt brittle. And user tolerance for chatbot errors is low — one confidently wrong answer in the first week of rollout and you have an uphill battle convincing people to try again. We spent significant time the first month in damage control mode after the bot misclassified a maintenance window query and gave a user the wrong downtime date.</p>
+
+      <h2>What I'd Do Differently Now</h2>
+      <p>In 2025, I would not build this on a rule-based NLU classifier. The job of intent recognition — understanding what a user is asking and mapping it to a structured action — is exactly what an LLM does, but with far better coverage of paraphrasing, edge cases, context, and ambiguity. I'd build on top of function calling or tool use. The domain knowledge would live in a vector index. The chatbot would be a thin wrapper around an LLM with the right tools and retrieval layer.</p>
+      <p>The result would be better by every measure: more accurate, faster to build (no manual utterance labelling), more graceful at the edges (an LLM says "I'm not sure I understand" rather than confidently misclassifying), and easier to maintain as the domain evolves. The engineering time we spent labelling data could have been spent on retrieval quality instead.</p>
+
+      <h2>What This Project Taught Me</h2>
+      <p>My first AI project shaped how I think about every AI project since. Data quality matters more than model sophistication — a well-labelled, diverse training set beat architectural cleverness at every turn. User trust is fragile and hard to rebuild once a system gives a wrong answer with high confidence. And the best AI tool is one that gracefully handles what it doesn't know, not one that confidently answers everything.</p>
+      <p>Those lessons held when I later built the Runbook Chat API, designed the quota alerting MCP server, and started working with SAP Joule. The technology changed completely. The underlying principles — be honest about uncertainty, invest in data quality, design failure modes deliberately — stayed the same. I'm grateful the first project was hard enough to surface them early.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;&middot;&nbsp; <a href="./blog.html">← blog</a> &nbsp;&middot;&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
