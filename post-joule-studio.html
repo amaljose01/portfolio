@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Getting Started with SAP Joule Studio — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/saploule/1200/440" alt="SAP Joule Studio developer workspace" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">SAP AI</span>
+    <h1 class="article-title">Getting Started with SAP Joule Studio</h1>
+    <div class="article-meta">
+      <span>Dec 2025</span>
+      <span>10 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>What is SAP Joule Studio?</h2>
+      <p>SAP Joule is SAP's AI copilot — the conversational intelligence layer embedded across SAP applications. Joule Studio is the developer-facing toolkit for building the workflows and AI actions that Joule executes. If Joule is what end users interact with, Joule Studio is where engineers define what Joule can do.</p>
+      <p>It runs on SAP BTP, and its core building blocks are three things: <strong>AI Actions</strong> (callable tools with structured input/output schemas), <strong>Workflows</strong> (multi-step AI sequences that chain actions together), and <strong>Document Grounding</strong> (a retrieval layer that connects Joule to your SAP content). These three primitives cover most of what enterprise AI copilot use cases need — the question is understanding how they fit together and where the edges are.</p>
+
+      <h2>Setting Up on SAP BTP</h2>
+      <p>You need a BTP subaccount with SAP AI Core entitlement. Enable it in the BTP Cockpit, create a Service Instance, and bind it to a service key — this gives you the credentials your applications need to call Joule APIs. If you want Document Grounding, you need to provision that service separately and configure the vector index. Authentication goes through XSUAA (OAuth2 client credentials), so make sure your service bindings are correct before you try to test anything.</p>
+      <p>The setup itself isn't complex, but the number of steps before you can make your first API call is longer than the documentation implies. Budget a full half-day for initial environment configuration, especially if you need to coordinate with a BTP administrator for entitlement assignments. Create a service key early and validate the credentials with a simple health-check call before you invest time in building anything else on top of it.</p>
+
+      <h2>Defining Your First AI Action</h2>
+      <p>An AI Action is a JSON schema definition paired with a backend handler. You define the tool's name, description, and input parameters — the description is what the LLM uses to decide whether to call the action, so make it precise. Here's a minimal example: a <code>get-system-status</code> action that takes a <code>system_id</code> string and returns current health from an internal API.</p>
+      <p>The LLM receives the schema, decides when to call it, and passes structured arguments. Your handler receives those arguments, queries the backend, and returns a string response. The pattern is identical to function calling in OpenAI or tool use in Claude — if you've worked with either, the mental model transfers directly. The main difference is that Joule Studio wraps this in BTP's service layer, so your handler needs to be a deployed BTP service or reachable via a destination.</p>
+      <p>Write your action descriptions the way you'd write a function docstring for a junior engineer: be specific about what the action does, what it doesn't do, and what the input parameters represent. Ambiguous descriptions cause the LLM to call actions in wrong contexts — this is the most common source of incorrect behaviour in production Joule workflows.</p>
+
+      <h2>Document Grounding: Giving Joule Context</h2>
+      <p>Document Grounding is essentially managed RAG inside the Joule runtime. You push documents — runbooks, KB articles, process guides — into a vector index via the Document Grounding REST API. When a Joule workflow runs, it can retrieve relevant chunks before generating an answer, without you writing any retrieval logic yourself. The service handles embedding, indexing, and semantic search.</p>
+      <p>What you control is what you ingest and how you chunk it. For technical runbooks at SAP, 400–500 token chunks with section-aware splitting produced significantly better retrieval than the defaults. The key insight is that the vector search is matching the user's natural language query against your document chunks — so each chunk needs to contain enough context to be meaningful on its own. Chunks that start mid-sentence or end mid-paragraph tend to retrieve poorly because they lack the semantic anchors the embedding model needs.</p>
+
+      <h2>What Surprised Me in Production</h2>
+      <p>Multi-turn dialogue state isn't handled automatically — you need to design your workflows to pass context forward explicitly. If a user's second message depends on what the first one returned, your workflow needs to carry that state. It doesn't happen by default, and discovering this mid-testing wastes time you could have spent elsewhere.</p>
+      <p>Schema design for Actions matters more than expected. Overly broad parameter descriptions cause the LLM to call actions when it shouldn't. Cold starts on SAP AI Core add 2–3 seconds of latency to first requests, which matters for interactive use cases. And testing workflows end-to-end requires real service bindings — there's no clean local emulation layer yet. Build your testing environment early, not at the end of the development cycle.</p>
+      <p>The other surprise was how much the quality of your ingested content determines the quality of grounded responses. A well-tuned retrieval pipeline on mediocre runbooks still produces mediocre answers. If you're investing in Joule for internal operations use cases, the best ROI comes from improving source content quality alongside the technical setup.</p>
+
+      <h2>Closing Thoughts</h2>
+      <p>Joule Studio gives you the scaffolding to make SAP's AI copilot genuinely useful for your specific business context. The primitives — Actions, Workflows, Grounding — are well-designed and reflect a clear understanding of what enterprise AI tooling needs. The developer experience has rough edges, particularly around initial setup and local testing, but the foundation is solid.</p>
+      <p>If you're running SAP BTP and want to build internal AI tools that integrate naturally with SAP applications, Joule Studio is the right starting point. The investment in learning the platform pays off quickly once you've cleared the setup friction and have a working end-to-end prototype.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;&middot;&nbsp; <a href="./blog.html">← blog</a> &nbsp;&middot;&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
