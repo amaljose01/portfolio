@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLMs, RAG, and Vector Search: What Enterprise Engineers Actually Need to Know — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/llmvector/1200/440" alt="Vector embeddings and semantic search visualisation" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">AI Engineering</span>
+    <h1 class="article-title">LLMs, RAG, and Vector Search: What Enterprise Engineers Actually Need to Know</h1>
+    <div class="article-meta">
+      <span>Nov 2025</span>
+      <span>12 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>The Problem LLMs Can't Solve Alone</h2>
+      <p>Large language models have a knowledge cutoff and no access to your internal data. They can reason well, write well, and synthesise information — but they can't tell you what your runbooks say, what the current status of a system is, or what a document published last month contains. If you've ever asked an LLM a question about your own systems and watched it confabulate a plausible-sounding but completely wrong answer, you've run into this problem firsthand.</p>
+      <p>Retrieval-augmented generation (RAG) is the architecture that solves this. Instead of relying on the model's training data, you fetch relevant documents at inference time and inject them into the context window alongside the user's query. The model then answers based on what you gave it — not what it memorised during training. The result is a system that can answer questions about your internal data, your current state, and your proprietary documentation, without fine-tuning the model itself.</p>
+
+      <h2>How the RAG Pipeline Works</h2>
+      <p>The basic pipeline has six steps: embed the user's query into a vector, search a vector index for similar document chunks, retrieve the top-k results, format them into a system prompt, call the LLM, and return the response. Each step has its own failure modes. Bad embeddings produce bad retrieval. Too many chunks bloat the context and slow the response. A poorly written system prompt causes the model to ignore the retrieved content even when it's relevant.</p>
+      <p>RAG looks simple on a diagram and is deceptively tricky to tune in practice. The gap between a working prototype and a system engineers actually trust is usually not in the LLM call — it's in the retrieval quality. Getting retrieval right is 80% of the work. The LLM, given good context, will generally produce a good answer. Given poor context, no amount of prompt engineering will consistently rescue it.</p>
+
+      <h2>Chunking: The Most Underrated Decision</h2>
+      <p>How you split documents before indexing determines everything downstream. Chunk too small (under 100 tokens) and individual chunks lose the sentence context that makes them meaningful — a retrieved chunk that says "it then returns a 404 error" with no surrounding context is useless. Chunk too large (over 1500 tokens) and you waste context window budget on irrelevant content surrounding the useful part, and you dilute the semantic signal the embedding model uses to match queries.</p>
+      <p>For technical runbooks at SAP, 400–600 token chunks with roughly 10% overlap and sentence-aware boundaries consistently outperformed fixed-token splitting. The overlap matters because a key sentence at a chunk boundary would otherwise be split across two chunks, reducing the relevance of both. Sentence-based splitting — using a tokenizer that respects sentence boundaries — is worth the extra implementation effort for prose documentation.</p>
+      <p>Different content types benefit from different chunking strategies. Tables and structured data chunk better by row than by token. Code blocks should be kept intact where possible. Hierarchical documents (runbooks with numbered steps) benefit from including the section heading in each chunk, so retrieved chunks carry their own navigational context.</p>
+
+      <h2>Embedding Models and Vector Search</h2>
+      <p>An embedding model maps text into a dense vector that captures semantic meaning. Cosine similarity between vectors finds semantically related content — not just keyword matches. This is what makes RAG meaningfully better than full-text search for natural language queries: asking "how do I restart the message processing service?" can retrieve a runbook section titled "MPS restart procedure" even though none of those words appear in the query.</p>
+      <p><code>text-embedding-3-small</code> from OpenAI is a solid, cheap default for most English-language enterprise content. For private SAP content that can't leave your infrastructure, <code>all-MiniLM-L6-v2</code> running on-premises is a reasonable alternative with good performance-to-compute tradeoffs. Reranking matters: BM25 hybrid retrieval — combining keyword search with semantic search and reranking the merged results — meaningfully improves precision over pure vector search, especially for queries containing specific technical terms, product codes, or system names that the semantic model may not weight correctly.</p>
+
+      <h2>Context Window Management</h2>
+      <p>More retrieved chunks isn't better. Each additional chunk costs tokens (and therefore latency and cost) and increases the chance of injecting irrelevant content that confuses the model. In practice, 3–5 well-chosen chunks is enough for most queries. When in doubt, prefer fewer high-quality chunks over many marginal ones.</p>
+      <p>Use maximum marginal relevance (MMR) to avoid retrieving near-duplicate chunks that contain the same information with slightly different phrasing — this is a common failure mode when your document corpus has overlapping content. Set a similarity score threshold: chunks below roughly 0.65 cosine similarity are usually not relevant enough to include and are more likely to introduce noise than signal. If nothing exceeds your threshold, it's better to tell the user you don't have relevant information than to guess with low-confidence context.</p>
+
+      <h2>What Doesn't Work at Enterprise Scale</h2>
+      <p>PDF parsing is unreliable by default. Tables, headers, multi-column layouts, and scanned PDFs break naive text extraction in ways that silently corrupt your document corpus. Use a proper parsing pipeline — PyMuPDF for programmatic PDFs, a dedicated OCR service for scanned documents — and validate the extracted text before indexing. A corpus with 5% corrupted chunks degrades overall system quality more than the percentage implies because bad chunks retrieve at unpredictable times.</p>
+      <p>Multilingual content needs multilingual embedding models. English-only embeddings do poorly on German, Japanese, or Spanish queries even when the documents are in those languages. Access control is frequently missed entirely in RAG system designs: if retrieved chunks include content the querying user isn't authorised to see, that's a data exposure issue. Filter by user permissions before retrieval, not after — post-retrieval filtering means you've already embedded and indexed content you then suppress, which is wasteful and leaky.</p>
+
+      <h2>The Bottom Line</h2>
+      <p>RAG is not a silver bullet, but it is the right architecture for grounding LLM responses in real, up-to-date enterprise data. Getting the chunking right, choosing the appropriate retrieval strategy, and carefully managing what goes into the context window are the differences between a demo that impresses stakeholders and a tool that engineers actually open every day. The good news is that the failure modes are well-understood and fixable — which is more than can be said for most of AI engineering.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;&middot;&nbsp; <a href="./blog.html">← blog</a> &nbsp;&middot;&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
