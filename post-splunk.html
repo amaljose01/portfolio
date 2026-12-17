@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a 20+ Data Centre Splunk Landscape for SAP — Amal Jose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bg: #f0f2f5; --bg-card: #ffffff; --bg-card2: #e8eaed; --accent: #0f766e; --text: #111827; --muted: #4b5563; --border: rgba(0,0,0,0.09); --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --font-mono: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
+    img { display: block; }
+    a { color: inherit; text-decoration: none; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 3rem; background: rgba(11,15,26,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-logo { font-family: var(--font-mono); font-size: 14px; color: #6ee7e0; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.55); font-size: 13px; font-weight: 500; letter-spacing: 0.03em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .article-hero { margin-top: 64px; height: 440px; overflow: hidden; }
+    .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .article-wrap { max-width: 760px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-bottom: 2rem; letter-spacing: 0.05em; }
+    .back-link:hover { text-decoration: underline; }
+    .article-tag { display: inline-block; font-size: 10px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(15,118,110,0.1); border: 1px solid rgba(15,118,110,0.2); padding: 0.3rem 0.8rem; border-radius: 100px; margin-bottom: 1rem; }
+    .article-title { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); margin-bottom: 1rem; }
+    .article-meta { display: flex; gap: 1.2rem; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .article-body p { color: var(--muted); line-height: 1.9; margin-bottom: 1.4rem; font-size: 1rem; }
+    .article-body h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 2.2rem 0 0.8rem; }
+    .article-body h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); margin: 1.6rem 0 0.6rem; }
+    .article-body ul, .article-body ol { margin: 0 0 1.4rem 1.5rem; }
+    .article-body li { color: var(--muted); line-height: 1.8; margin-bottom: 0.4rem; font-size: 1rem; }
+    .article-body code { font-family: var(--font-mono); font-size: 13px; background: var(--bg-card); padding: 0.15rem 0.4rem; border-radius: 4px; border: 1px solid var(--border); color: var(--accent); }
+    .article-body pre { background: #111827; color: #e2e8f0; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; padding: 1.5rem; border-radius: 12px; overflow-x: auto; margin: 1.5rem 0; }
+    .article-body pre code { background: none; border: none; padding: 0; color: inherit; }
+    .article-body blockquote { border-left: 3px solid var(--accent); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+    footer { text-align: center; padding: 2rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--accent); }
+    @media (max-width: 640px) { nav { padding: 1rem 1.5rem; } .nav-links { gap: 1.2rem; } .article-hero { height: 240px; } .article-wrap { padding: 2rem 1.5rem 4rem; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <span class="nav-logo">amal.jose ~$</span>
+    <ul class="nav-links">
+      <li><a href="./portfolio.html">Portfolio</a></li>
+      <li><a href="./blog.html">Blog</a></li>
+    </ul>
+  </nav>
+  <div class="article-hero">
+    <img src="https://picsum.photos/seed/splunkmon/1200/440" alt="Splunk monitoring landscape across data centres" />
+  </div>
+  <div class="article-wrap">
+    <a href="./blog.html" class="back-link">← back to blog</a>
+    <span class="article-tag">Observability</span>
+    <h1 class="article-title">Building a 20+ Data Centre Splunk Landscape for SAP</h1>
+    <div class="article-meta">
+      <span>May 2025</span>
+      <span>10 min read</span>
+    </div>
+    <div class="article-body">
+
+      <h2>The Starting Point</h2>
+      <p>When I joined SuccessFactors operations, monitoring across the global data centre footprint was fragmented. Some DCs had Nagios, some had custom scripts written by engineers who had since left, some had dashboards built for individual teams with no shared standards. During incidents, the standard workflow was SSH → grep → hope. For a platform serving enterprise customers at global scale, this was not sustainable. The absence of a unified observability layer didn't just slow down incident response — it meant the operations team had no reliable signal about the health of the overall system at any given moment.</p>
+      <p>The goal was a centralised, queryable, retention-compliant log platform covering all 20+ data centres. The choice was Splunk. The challenge was doing it without disrupting running services, managing the significant data volume generated at that scale, and keeping the architecture operable by a team that wasn't exclusively Splunk specialists.</p>
+
+      <h2>The Architecture: Forwarders, Indexers, Search Heads</h2>
+      <p>The Splunk architecture follows the standard distributed model, tuned for a multi-DC setup. Universal Forwarders on every host ship raw log data to a Heavy Forwarder in each data centre. The Heavy Forwarder handles parsing, field extraction, and volume reduction before forwarding to the central Indexer cluster. Central Indexers, clustered for redundancy, write data to storage tiers. Search Heads provide the query interface for all teams.</p>
+      <p>The Heavy Forwarder layer is the most important design decision in this architecture. Pre-processing at the source reduced indexing volume by approximately 40%, which translated directly into storage cost savings and faster search performance on the Search Heads. The Heavy Forwarder discards duplicate events, extracts structured fields from common log formats, and applies source-type transformations before anything leaves the DC boundary. What reaches the Indexers is clean, structured data — not raw byte streams.</p>
+
+      <h2>Deployment at Scale</h2>
+      <p>Automated Universal Forwarder deployment via Ansible playbooks — the same playbook ran across all 20+ DC environments with environment-specific variable files for each DC's hostname ranges and log path conventions. The Splunk deployment server managed forwarder configuration centrally: any change to monitored log paths or parsing rules deployed to all DCs without manual SSH. This was the difference between a maintainable platform and an unmanageable one — central config management meant the state of all forwarders was known and consistent.</p>
+      <p>Index configuration reflected both operational and compliance requirements. Four storage tiers: 15-day hot tier on SSD for fast recent-query performance, 30-day warm tier on SAS, 90-day cold tier on SATA, and a 365-day frozen tier for archival to meet audit retention requirements. Separate indexes per data source type — syslog, application logs, audit logs, security events — allowed per-index retention policies and access controls. Keeping them separate cost nothing at query time (Splunk handles cross-index searches transparently) and simplified both the access control model and the compliance documentation.</p>
+
+      <h2>Building the Dashboards</h2>
+      <p>Three categories of dashboards, each with a distinct audience and purpose. Operations dashboards: error rate trends per service over rolling 24-hour and 7-day windows, service availability timelines for SLA reporting, and slow query alerts with query plan attribution for the database tier. Release dashboards: error rate spikes correlated against deployment timestamps. This became the most-used dashboard in the platform — after any deployment, engineers would pull it up immediately to check whether the error profile had changed. Release-correlated error spikes are visible within seconds of a deployment landing. Security dashboards: failed authentication attempts by source, privilege escalation events, and unusual after-hours access patterns that warranted review.</p>
+      <p>Each team had their own dashboard set, but all queried the same centralised indexes. One source of truth, multiple views. When teams reported contradictory metrics in the past, the investigation usually revealed they were querying different data sources. With a single Splunk layer, that class of contradiction disappeared.</p>
+
+      <h2>Alerting Philosophy</h2>
+      <p>The first version of alerting had over 50 configured alerts. Most of them fired too often, on the wrong things, or on conditions that were normal during maintenance windows. The on-call team started ignoring the alert channel within two weeks. We spent three months tuning down to 12 high-confidence alerts that the team actually trusted and acted on.</p>
+      <p>The governing rule: alert on symptoms, not metrics. "Error rate on the payment service has been elevated for 5 consecutive minutes" is actionable — there is a user-facing degradation. "CPU above 80% on host-247" almost never is — it might be a background job, a batch run, or a monitoring query. Alert routing went through PagerDuty with explicit severity levels: P1 for immediate pages with phone escalation, P2 for Slack notifications visible during business hours but not requiring immediate response. That distinction mattered enormously for on-call quality of life.</p>
+
+      <h2>Compliance and Security Considerations</h2>
+      <p>GDPR compliance required that PII fields — email addresses, user IDs, session tokens — be masked before indexing. We implemented field transformations at the Heavy Forwarder layer: specific fields were hashed or redacted before the data left the DC. This meant the central Splunk environment never contained raw PII, which simplified the data classification and shortened the compliance audit scope considerably.</p>
+      <p>Audit log retention at 365 days was documented in the system design and evidenced directly in the Splunk configuration — auditors could query the index retention policy from the Splunk UI. Role-based access control ensured that the operations team could query operations indexes, the security team could query security indexes, and neither could query the other's data. Access control boundaries were documented and tested annually as part of the access review process.</p>
+
+      <h2>What It Enabled</h2>
+      <p>Before this platform existed, incident investigation meant SSH-ing into boxes across multiple DCs and running greps, correlating timestamps manually, and hoping the relevant logs hadn't rotated. After: a single Splunk search could correlate logs across all 20+ DCs in seconds. MTTR dropped. Post-incident analysis became possible at a level of detail that wasn't feasible before — not just "what failed" but "which requests were affected, in which DCs, at what exact times, and what the full log trail looked like." And the compliance audits that had previously required extracting evidence from multiple systems became straightforward — the evidence was already there, indexed, searchable, and retained according to documented policy.</p>
+
+    </div>
+  </div>
+  <footer>
+    // &copy; 2027 amal.jose &nbsp;·&nbsp; <a href="./blog.html">← blog</a> &nbsp;·&nbsp; <a href="./portfolio.html">portfolio</a>
+  </footer>
+</body>
+</html>
